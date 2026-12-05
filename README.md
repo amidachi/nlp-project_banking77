@@ -2,7 +2,7 @@
 
 NLP Course Final Project · Autumn 2026 · Karatorgayeva Dina, Alisheva Anel, Lain Adema
 
-This project studies **selective intent routing**. Given an English banking support request, a classifier proposes one of 77 intents. A separate score determines whether to accept that prediction or defer the request to an operator. The experiment tests whether agreement with nearby training examples improves routing when a customer adds greetings and polite phrases.
+This project studies **selective intent routing**. Given a banking support request, a classifier proposes one of 77 intents. A separate score determines whether to accept that prediction or defer the request to an operator. The main English experiment tests whether agreement with nearby training examples improves routing when a customer adds greetings and polite phrases. A supplementary Kazakh pilot evaluates transfer of those English-fitted classifiers and thresholds without Kazakh tuning.
 
 [Read the project report (PDF)](output/pdf/banking77-report.pdf)
 
@@ -60,6 +60,27 @@ The development-selected six-encoder classification follow-up reaches **94.29%**
 
 These extensions were added after the initial test evaluation. Fusion weights and ensemble components are selected on grouped development data. The report documents the independent routing and full-training classification protocols.
 
+## Kazakh synthetic pilot with author-confirmed review
+
+A supplementary [Kazakh pilot](data/kazakh_pilot/) contains **200 LLM-generated query pairs** across ten selected BANKING77 intents, with 20 base queries per intent. Each conversational variant preserves its full base query and adds one of ten saved greeting/politeness patterns. The 400 texts represent 200 dependent pairs.
+
+**Karatorgayeva Dina confirmed review of all 200 pairs without edits in the project chat on 6 December 2026.** The [review receipt](data/kazakh_pilot/review.json) records that corpus-wide confirmation; per-row acceptance fields refer to it. No independent second review or completed per-item review sheet was supplied. Synthetic origin remains explicit. The original generated files are preserved alongside the reviewed version and their SHA-256 hashes. These are not real customer messages or a human-authored corpus.
+
+Run `python kazakh_pilot.py --reviewed` to verify the recorded review, counts, exact paired transformations, duplicate texts, provenance and data hashes. Running without `--reviewed` checks the original unreviewed draft. These commands check structure and records, not fluency or semantic correctness. See the [corpus documentation](data/kazakh_pilot/README.md).
+
+`python kazakh_benchmark.py --threads 4` reconstructs the original English heads/gates and checks all 3,080 saved English predictions, five score arrays and acceptance decisions before evaluating Kazakh. It keeps the original fit/development/calibration groups, fusion weights, thresholds and 77 output labels. Only ten gold-label categories occur in this pilot. No Kazakh labels train or select models. Saved [paired predictions, curves and metrics](results/kazakh_pilot/) include nominal 95% intervals from 10,000 bootstrap samples stratified by intent, keeping both texts of each item together. Pilot macro-F1 explicitly averages the ten represented gold classes; all-77 macro-F1 is saved separately. The synthetic balanced pilot is not directly comparable to the full English test, and English calibration does not guarantee 5% error on Kazakh.
+
+| Encoder | Base linear accuracy | Conversational linear accuracy | Conversational 1-NN accuracy | Conversational fusion accuracy | Fusion gate accepted error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BGE-small | 6.50% | 6.00% | 1.00% | 6.00% | 100.00% (24/24) |
+| Qwen3-Embedding-0.6B | 7.00% | 8.00% | 8.00% | 2.50% | 100.00% (32/32) |
+| EmbeddingGemma-300M | 17.50% | 19.50% | **20.50%** | 16.00% | 71.25% (57/80) |
+| Jina v5 Nano | 10.50% | 10.50% | 7.50% | 10.00% | 91.30% (63/69) |
+
+The highest observed conversational accuracy is 41/200 from EmbeddingGemma 1-NN, also 41/200 on base queries. Fusion accuracy changes are −0.5, −1.5, −1.0 and +1.0 percentage points in table order; all four nominal 95% intervals include zero. This pilot provides no clear directional accuracy effect of the ten conversational patterns. It does expose failure of the unadapted English configurations: none of the 20 encoder-policy combinations reaches 5% accepted error on conversational Kazakh. These are failure-analysis results, not successful Kazakh deployment or a Kazakh SotA claim. The English and Kazakh tests differ in scenarios and label populations as well as language.
+
+`python kazakh_benchmark.py --check-encoding --threads 4` checks fresh English vectors in the same complete quantization batches as the original cache. All four encoders have minimum cosine similarity above 0.9999 in the saved [encoding audit](results/kazakh_pilot/encoding_parity.json). `python kazakh_pilot.py --reviewed --results results/kazakh_pilot` independently recomputes accuracy, both macro-F1 definitions, acceptance/error counts and tie-aware AURC from saved predictions using only the standard library. Its [saved audit](results/kazakh_pilot/audit.json) passes for all four encoders.
+
 ## Reproduce on CPU
 
 Run from the repository root with Python 3.12.
@@ -77,6 +98,8 @@ python routing_analysis.py --results results/modern/embeddinggemma
 python modern_benchmark.py --model jina-v5
 python routing_analysis.py --results results/modern/jina-v5
 python extended_benchmark.py --modern --threads 4
+python kazakh_pilot.py --reviewed
+python kazakh_benchmark.py --threads 4
 ```
 
 `prepare.py` checks the data hashes, downloads the pinned 34 MB ONNX encoder and its tokenizer, and caches normalized embeddings in `cache/`. The files in `data/` are included, so the first run needs network access for the model only. `python prepare.py --data-only` checks just the dataset. `--threads` controls ONNX CPU threads.
@@ -103,6 +126,10 @@ Qwen's dynamic-int8 export uses batch size 1. A controlled probe found that the 
 | [routing_analysis.py](routing_analysis.py) | Routing count audit and paired test-row bootstrap |
 | [extended_benchmark.py](extended_benchmark.py) | Follow-up with larger encoders and model selection |
 | [modern_benchmark.py](modern_benchmark.py) | Pinned 2025-2026 encoders and the same classification/routing protocol |
+| [kazakh_pilot.py](kazakh_pilot.py) | Structural/provenance validation of the generated and reviewed corpus versions |
+| [kazakh_benchmark.py](kazakh_benchmark.py) | English-frozen evaluation on 200 Kazakh query pairs |
+| [data/kazakh_pilot/](data/kazakh_pilot/) | Synthetic pairs, generation recipe, author-confirmed review and hashes |
+| [results/kazakh_pilot/](results/kazakh_pilot/) | Per-encoder predictions, risk-coverage curves, metrics and paired bootstrap intervals |
 | [results/modern/](results/modern/) | Per-encoder metrics, paired predictions, risk-coverage curves, manifests and bootstrap intervals |
 | [results/metrics.json](results/metrics.json) | Metrics, thresholds, confidence intervals, tests and per-intent analysis |
 | [results/predictions.csv](results/predictions.csv) | Paired predictions, scores and accept/defer decisions, indexed by zero-based test row |

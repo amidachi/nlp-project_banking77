@@ -1,0 +1,1711 @@
+{
+  "protocol": {
+    "classifiers": "English-fit TF-IDF, frozen encoder plus linear head, cosine 1-NN, original lexical/semantic fusion",
+    "encoders": [
+      "bge",
+      "qwen3",
+      "embeddinggemma",
+      "jina-v5"
+    ],
+    "training_and_selection": "Same English fit/development/calibration groups and saved hyperparameters as the routing experiment. No Kazakh tuning or training.",
+    "output_labels": 77,
+    "gold_label_categories": 10,
+    "primary_comparison": "Conversational minus base accuracy within each Kazakh pair.",
+    "uncertainty": "10000 paired bootstrap samples stratified by the ten gold intents, seed 42. Conditional on fixed corpus design and fitted models.",
+    "routing": "Five original policies, English-frozen thresholds. Report coverage alongside accepted error; no 5% Kazakh risk guarantee.",
+    "claims": "Small synthetic pilot with author-confirmed human review, not real customer traffic or a full Kazakh BANKING77 benchmark."
+  },
+  "review": {
+    "version": "kk-reviewed-20261206-v1",
+    "review_date": "2026-12-06",
+    "reviewer": {
+      "id": "DINA",
+      "name": "Karatorgayeva Dina"
+    },
+    "evidence_type": "corpus-wide confirmation by the project author in the project chat",
+    "user_confirmation": "я проверила, все правильно, можешь дальше делать",
+    "recorded_by": "project assistant, following the author confirmation",
+    "accepted_pairs": 200,
+    "text_edits_reported": 0,
+    "origin": "llm_generated",
+    "limitations": "Single-reviewer author confirmation. No completed per-item review workbook or independent second review was supplied. The per-row yes entries record that corpus-wide confirmation.",
+    "source_sha256": {
+      "pairs.jsonl": "be46c3847de9bd7634f3936f100941d686ffa2ebff353e439728dd92421bd88d",
+      "pairs.csv": "6f4ca35c0b1fa491bf8736f5c4a490623f7d2168556f2441816710d64ae0565f"
+    },
+    "sha256": {
+      "reviewed_pairs.jsonl": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
+      "reviewed_pairs.csv": "60496a221b0e9734d9ee8590a78ea6f561755097e222ff2f57631fcb96f67e22"
+    },
+    "frozen_evaluation_design": {
+      "classifiers": "English-fit TF-IDF, frozen encoder plus linear head, cosine 1-NN, original lexical/semantic fusion",
+      "encoders": [
+        "bge",
+        "qwen3",
+        "embeddinggemma",
+        "jina-v5"
+      ],
+      "training_and_selection": "Same English fit/development/calibration groups and saved hyperparameters as the routing experiment. No Kazakh tuning or training.",
+      "output_labels": 77,
+      "gold_label_categories": 10,
+      "primary_comparison": "Conversational minus base accuracy within each Kazakh pair.",
+      "uncertainty": "10000 paired bootstrap samples stratified by the ten gold intents, seed 42. Conditional on fixed corpus design and fitted models.",
+      "routing": "Five original policies, English-frozen thresholds. Report coverage alongside accepted error; no 5% Kazakh risk guarantee.",
+      "claims": "Small synthetic pilot with author-confirmed human review, not real customer traffic or a full Kazakh BANKING77 benchmark."
+    }
+  },
+  "models": {
+    "bge": {
+      "model": "bge",
+      "encoder_name": "BGE-small",
+      "seed": 42,
+      "pairs": 200,
+      "fusion_weight": 0.2,
+      "thresholds": {
+        "max_prob": 0.5377049564740861,
+        "prob_margin": 0.28369052281316265,
+        "neighbors": 0.5,
+        "score_only_gate": 0.692430941424886,
+        "learned_gate": 0.5955896146496185
+      },
+      "english_reconstruction": {
+        "all_3080_fused_labels_match": true,
+        "all_five_score_arrays_match": true,
+        "all_acceptance_decisions_match": true
+      },
+      "data_sha256": {
+        "reviewed_pairs.jsonl": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
+        "reviewed_pairs.csv": "60496a221b0e9734d9ee8590a78ea6f561755097e222ff2f57631fcb96f67e22"
+      },
+      "bootstrap": {
+        "replicates": 10000,
+        "unit": "paired item_id",
+        "stratified_by": "ten gold intents",
+        "seed": 42
+      },
+      "variants": {
+        "base": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 13,
+              "accuracy": 0.065,
+              "accuracy_ci95": [
+                0.035,
+                0.095
+              ],
+              "macro_f1_10_gold_classes": 0.061182336182336185,
+              "macro_f1_all_77_classes": 0.007945757945757945,
+              "predictions_outside_10_gold_classes": 131
+            },
+            "cosine_1nn": {
+              "correct": 3,
+              "accuracy": 0.015,
+              "accuracy_ci95": [
+                0.0,
+                0.03
+              ],
+              "macro_f1_10_gold_classes": 0.009836065573770491,
+              "macro_f1_all_77_classes": 0.0012774111134766872,
+              "predictions_outside_10_gold_classes": 151
+            },
+            "fusion": {
+              "correct": 13,
+              "accuracy": 0.065,
+              "accuracy_ci95": [
+                0.035,
+                0.095
+              ],
+              "macro_f1_10_gold_classes": 0.060980861244019136,
+              "macro_f1_all_77_classes": 0.007919592369353134,
+              "predictions_outside_10_gold_classes": 131
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 22,
+              "errors": 22,
+              "coverage": 0.11,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8513451253913792,
+                1.0
+              ],
+              "aurc": 0.9432887151831139
+            },
+            "prob_margin": {
+              "accepted": 26,
+              "errors": 26,
+              "coverage": 0.13,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8712710781407847,
+                1.0
+              ],
+              "aurc": 0.9381094654403634
+            },
+            "neighbors": {
+              "accepted": 24,
+              "errors": 24,
+              "coverage": 0.12,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8620237953250198,
+                1.0
+              ],
+              "aurc": 0.9530464753809959
+            },
+            "score_only_gate": {
+              "accepted": 26,
+              "errors": 26,
+              "coverage": 0.13,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8712710781407847,
+                1.0
+              ],
+              "aurc": 0.9379129926272739
+            },
+            "learned_gate": {
+              "accepted": 24,
+              "errors": 24,
+              "coverage": 0.12,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8620237953250198,
+                1.0
+              ],
+              "aurc": 0.9479636315350645
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 4
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 0
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 0
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 7
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 2
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 0
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 0
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 0
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 0
+            }
+          }
+        },
+        "conversational": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 12,
+              "accuracy": 0.06,
+              "accuracy_ci95": [
+                0.04,
+                0.08
+              ],
+              "macro_f1_10_gold_classes": 0.024489795918367346,
+              "macro_f1_all_77_classes": 0.0031804929764113437,
+              "predictions_outside_10_gold_classes": 102
+            },
+            "cosine_1nn": {
+              "correct": 2,
+              "accuracy": 0.01,
+              "accuracy_ci95": [
+                0.0,
+                0.025
+              ],
+              "macro_f1_10_gold_classes": 0.010810810810810811,
+              "macro_f1_all_77_classes": 0.0014040014040014042,
+              "predictions_outside_10_gold_classes": 178
+            },
+            "fusion": {
+              "correct": 12,
+              "accuracy": 0.06,
+              "accuracy_ci95": [
+                0.04,
+                0.08
+              ],
+              "macro_f1_10_gold_classes": 0.024242424242424242,
+              "macro_f1_all_77_classes": 0.0031483667847304214,
+              "predictions_outside_10_gold_classes": 102
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 21,
+              "errors": 21,
+              "coverage": 0.105,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8453609810751531,
+                1.0
+              ],
+              "aurc": 0.9382989711515208
+            },
+            "prob_margin": {
+              "accepted": 25,
+              "errors": 25,
+              "coverage": 0.125,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8668077490609516,
+                1.0
+              ],
+              "aurc": 0.9390010113387592
+            },
+            "neighbors": {
+              "accepted": 23,
+              "errors": 23,
+              "coverage": 0.115,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8568833815495732,
+                1.0
+              ],
+              "aurc": 0.9701871951636483
+            },
+            "score_only_gate": {
+              "accepted": 25,
+              "errors": 25,
+              "coverage": 0.125,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8668077490609516,
+                1.0
+              ],
+              "aurc": 0.9391478216357305
+            },
+            "learned_gate": {
+              "accepted": 24,
+              "errors": 24,
+              "coverage": 0.12,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8620237953250198,
+                1.0
+              ],
+              "aurc": 0.9591800717330382
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 0
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 0
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 12
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 0
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 0
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 0
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 0
+            }
+          }
+        }
+      },
+      "paired_accuracy_change": {
+        "tfidf": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 0,
+            "second_only": 0,
+            "delta": 0.0,
+            "p_value": 1.0
+          }
+        },
+        "semantic": {
+          "estimate": -0.005,
+          "ci95": [
+            -0.035,
+            0.025
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 5,
+            "second_only": 6,
+            "delta": -0.0050000000000000044,
+            "p_value": 1.0
+          }
+        },
+        "cosine_1nn": {
+          "estimate": -0.005,
+          "ci95": [
+            -0.015,
+            0.0
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 0,
+            "second_only": 1,
+            "delta": -0.004999999999999999,
+            "p_value": 1.0
+          }
+        },
+        "fusion": {
+          "estimate": -0.005,
+          "ci95": [
+            -0.035,
+            0.025
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 5,
+            "second_only": 6,
+            "delta": -0.0050000000000000044,
+            "p_value": 1.0
+          }
+        }
+      },
+      "neighbor_ablation": {
+        "base": {
+          "coverage_delta": {
+            "estimate": -0.01,
+            "ci95": [
+              -0.035,
+              0.015
+            ]
+          },
+          "aurc_delta": {
+            "estimate": 0.010050638907790566,
+            "ci95": [
+              -0.00399485238023495,
+              0.024871367458940377
+            ]
+          }
+        },
+        "conversational": {
+          "coverage_delta": {
+            "estimate": -0.005,
+            "ci95": [
+              -0.02,
+              0.01
+            ]
+          },
+          "aurc_delta": {
+            "estimate": 0.02003225009730769,
+            "ci95": [
+              0.010671969095535165,
+              0.030662881326977528
+            ]
+          }
+        }
+      }
+    },
+    "qwen3": {
+      "model": "qwen3",
+      "encoder_name": "Qwen3-Embedding-0.6B",
+      "seed": 42,
+      "pairs": 200,
+      "fusion_weight": 0.5,
+      "thresholds": {
+        "max_prob": 0.4584397563601339,
+        "prob_margin": 0.18598552186190648,
+        "neighbors": 0.5,
+        "score_only_gate": 0.6157196938049537,
+        "learned_gate": 0.6107519398186874
+      },
+      "english_reconstruction": {
+        "all_3080_fused_labels_match": true,
+        "all_five_score_arrays_match": true,
+        "all_acceptance_decisions_match": true
+      },
+      "data_sha256": {
+        "reviewed_pairs.jsonl": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
+        "reviewed_pairs.csv": "60496a221b0e9734d9ee8590a78ea6f561755097e222ff2f57631fcb96f67e22"
+      },
+      "bootstrap": {
+        "replicates": 10000,
+        "unit": "paired item_id",
+        "stratified_by": "ten gold intents",
+        "seed": 42
+      },
+      "variants": {
+        "base": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 14,
+              "accuracy": 0.07,
+              "accuracy_ci95": [
+                0.04,
+                0.105
+              ],
+              "macro_f1_10_gold_classes": 0.10713829593139938,
+              "macro_f1_all_77_classes": 0.013914064406675244,
+              "predictions_outside_10_gold_classes": 174
+            },
+            "cosine_1nn": {
+              "correct": 16,
+              "accuracy": 0.08,
+              "accuracy_ci95": [
+                0.05,
+                0.115
+              ],
+              "macro_f1_10_gold_classes": 0.1077796234772979,
+              "macro_f1_all_77_classes": 0.013997353698350376,
+              "predictions_outside_10_gold_classes": 163
+            },
+            "fusion": {
+              "correct": 8,
+              "accuracy": 0.04,
+              "accuracy_ci95": [
+                0.015,
+                0.07
+              ],
+              "macro_f1_10_gold_classes": 0.06795334295334296,
+              "macro_f1_all_77_classes": 0.008825109474460123,
+              "predictions_outside_10_gold_classes": 181
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 23,
+              "errors": 23,
+              "coverage": 0.115,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8568833815495732,
+                1.0
+              ],
+              "aurc": 0.9844338904378743
+            },
+            "prob_margin": {
+              "accepted": 55,
+              "errors": 55,
+              "coverage": 0.275,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.9347150988829136,
+                1.0
+              ],
+              "aurc": 0.9840350981831062
+            },
+            "neighbors": {
+              "accepted": 43,
+              "errors": 42,
+              "coverage": 0.215,
+              "risk": 0.9767441860465116,
+              "risk_wilson_95": [
+                0.8794100655939282,
+                0.9958829127256662
+              ],
+              "aurc": 0.9827590756358524
+            },
+            "score_only_gate": {
+              "accepted": 32,
+              "errors": 32,
+              "coverage": 0.16,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8928208017449293,
+                1.0
+              ],
+              "aurc": 0.983864407079248
+            },
+            "learned_gate": {
+              "accepted": 30,
+              "errors": 30,
+              "coverage": 0.15,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8864866068260312,
+                1.0
+              ],
+              "aurc": 0.9865546653870705
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 3
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 1
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 0
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 1
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 0
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 1
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 0
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 2
+            }
+          }
+        },
+        "conversational": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 16,
+              "accuracy": 0.08,
+              "accuracy_ci95": [
+                0.05,
+                0.11
+              ],
+              "macro_f1_10_gold_classes": 0.10364396654719235,
+              "macro_f1_all_77_classes": 0.013460255395739265,
+              "predictions_outside_10_gold_classes": 161
+            },
+            "cosine_1nn": {
+              "correct": 16,
+              "accuracy": 0.08,
+              "accuracy_ci95": [
+                0.05,
+                0.11
+              ],
+              "macro_f1_10_gold_classes": 0.10131266582879486,
+              "macro_f1_all_77_classes": 0.013157489068674656,
+              "predictions_outside_10_gold_classes": 158
+            },
+            "fusion": {
+              "correct": 5,
+              "accuracy": 0.025,
+              "accuracy_ci95": [
+                0.005,
+                0.05
+              ],
+              "macro_f1_10_gold_classes": 0.036977299880525685,
+              "macro_f1_all_77_classes": 0.004802246737730608,
+              "predictions_outside_10_gold_classes": 174
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 23,
+              "errors": 23,
+              "coverage": 0.115,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8568833815495732,
+                1.0
+              ],
+              "aurc": 0.9780505787713445
+            },
+            "prob_margin": {
+              "accepted": 58,
+              "errors": 57,
+              "coverage": 0.29,
+              "risk": 0.9827586206896551,
+              "risk_wilson_95": [
+                0.9085914190653198,
+                0.9969499615539325
+              ],
+              "aurc": 0.9761654134892578
+            },
+            "neighbors": {
+              "accepted": 28,
+              "errors": 28,
+              "coverage": 0.14,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8793566952341544,
+                1.0
+              ],
+              "aurc": 0.9915314180240518
+            },
+            "score_only_gate": {
+              "accepted": 36,
+              "errors": 36,
+              "coverage": 0.18,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.9035813714055363,
+                1.0
+              ],
+              "aurc": 0.9773194052537951
+            },
+            "learned_gate": {
+              "accepted": 32,
+              "errors": 32,
+              "coverage": 0.16,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8928208017449293,
+                1.0
+              ],
+              "aurc": 0.9809995111765235
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 1
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 1
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 0
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 0
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 0
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 1
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 0
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 2
+            }
+          }
+        }
+      },
+      "paired_accuracy_change": {
+        "tfidf": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 0,
+            "second_only": 0,
+            "delta": 0.0,
+            "p_value": 1.0
+          }
+        },
+        "semantic": {
+          "estimate": 0.01,
+          "ci95": [
+            -0.03,
+            0.05
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 10,
+            "second_only": 8,
+            "delta": 0.009999999999999995,
+            "p_value": 0.8145294189453125
+          }
+        },
+        "cosine_1nn": {
+          "estimate": 0.0,
+          "ci95": [
+            -0.03,
+            0.035
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 6,
+            "second_only": 6,
+            "delta": 0.0,
+            "p_value": 1.0
+          }
+        },
+        "fusion": {
+          "estimate": -0.015,
+          "ci95": [
+            -0.05,
+            0.02
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 5,
+            "second_only": 8,
+            "delta": -0.015,
+            "p_value": 0.5810546875
+          }
+        }
+      },
+      "neighbor_ablation": {
+        "base": {
+          "coverage_delta": {
+            "estimate": -0.01,
+            "ci95": [
+              -0.03,
+              0.01
+            ]
+          },
+          "aurc_delta": {
+            "estimate": 0.002690258307822435,
+            "ci95": [
+              -0.0011949454146550382,
+              0.0070478629972728375
+            ]
+          }
+        },
+        "conversational": {
+          "coverage_delta": {
+            "estimate": -0.02,
+            "ci95": [
+              -0.045,
+              0.005
+            ]
+          },
+          "aurc_delta": {
+            "estimate": 0.0036801059227283828,
+            "ci95": [
+              0.0006998028765813597,
+              0.0076041524229304
+            ]
+          }
+        }
+      }
+    },
+    "embeddinggemma": {
+      "model": "embeddinggemma",
+      "encoder_name": "EmbeddingGemma-300M",
+      "seed": 42,
+      "pairs": 200,
+      "fusion_weight": 0.3,
+      "thresholds": {
+        "max_prob": 0.25657346305573425,
+        "prob_margin": 0.008560501054903358,
+        "neighbors": 0.0,
+        "score_only_gate": 0.2602877717886553,
+        "learned_gate": 0.22932665458147927
+      },
+      "english_reconstruction": {
+        "all_3080_fused_labels_match": true,
+        "all_five_score_arrays_match": true,
+        "all_acceptance_decisions_match": true
+      },
+      "data_sha256": {
+        "reviewed_pairs.jsonl": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
+        "reviewed_pairs.csv": "60496a221b0e9734d9ee8590a78ea6f561755097e222ff2f57631fcb96f67e22"
+      },
+      "bootstrap": {
+        "replicates": 10000,
+        "unit": "paired item_id",
+        "stratified_by": "ten gold intents",
+        "seed": 42
+      },
+      "variants": {
+        "base": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 35,
+              "accuracy": 0.175,
+              "accuracy_ci95": [
+                0.13,
+                0.22
+              ],
+              "macro_f1_10_gold_classes": 0.23841980885459146,
+              "macro_f1_all_77_classes": 0.03096361153955733,
+              "predictions_outside_10_gold_classes": 149
+            },
+            "cosine_1nn": {
+              "correct": 41,
+              "accuracy": 0.205,
+              "accuracy_ci95": [
+                0.155,
+                0.255
+              ],
+              "macro_f1_10_gold_classes": 0.2934753555231552,
+              "macro_f1_all_77_classes": 0.038113682535474695,
+              "predictions_outside_10_gold_classes": 145
+            },
+            "fusion": {
+              "correct": 34,
+              "accuracy": 0.17,
+              "accuracy_ci95": [
+                0.125,
+                0.215
+              ],
+              "macro_f1_10_gold_classes": 0.23365281114641726,
+              "macro_f1_all_77_classes": 0.030344520928106137,
+              "predictions_outside_10_gold_classes": 149
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 81,
+              "errors": 55,
+              "coverage": 0.405,
+              "risk": 0.6790123456790124,
+              "risk_wilson_95": [
+                0.5712362384861901,
+                0.7705777803096118
+              ],
+              "aurc": 0.7235382118656293
+            },
+            "prob_margin": {
+              "accepted": 189,
+              "errors": 156,
+              "coverage": 0.945,
+              "risk": 0.8253968253968254,
+              "risk_wilson_95": [
+                0.7649438353483372,
+                0.8728858136918446
+              ],
+              "aurc": 0.7726002694432554
+            },
+            "neighbors": {
+              "accepted": 200,
+              "errors": 166,
+              "coverage": 1.0,
+              "risk": 0.83,
+              "risk_wilson_95": [
+                0.7718411637168737,
+                0.8757209208741302
+              ],
+              "aurc": 0.7185603113111321
+            },
+            "score_only_gate": {
+              "accepted": 101,
+              "errors": 74,
+              "coverage": 0.505,
+              "risk": 0.7326732673267327,
+              "risk_wilson_95": [
+                0.6390055396933065,
+                0.8092903971305228
+              ],
+              "aurc": 0.7386322473731072
+            },
+            "learned_gate": {
+              "accepted": 111,
+              "errors": 83,
+              "coverage": 0.555,
+              "risk": 0.7477477477477478,
+              "risk_wilson_95": [
+                0.6595977305403566,
+                0.8193233887557101
+              ],
+              "aurc": 0.7354749825618963
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 6
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 1
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 0
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 2
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 4
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 12
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 6
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 3
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 0
+            }
+          }
+        },
+        "conversational": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 39,
+              "accuracy": 0.195,
+              "accuracy_ci95": [
+                0.155,
+                0.235
+              ],
+              "macro_f1_10_gold_classes": 0.23844858217074547,
+              "macro_f1_all_77_classes": 0.030967348333863047,
+              "predictions_outside_10_gold_classes": 146
+            },
+            "cosine_1nn": {
+              "correct": 41,
+              "accuracy": 0.205,
+              "accuracy_ci95": [
+                0.155,
+                0.255
+              ],
+              "macro_f1_10_gold_classes": 0.28410163507989594,
+              "macro_f1_all_77_classes": 0.03689631624414233,
+              "predictions_outside_10_gold_classes": 146
+            },
+            "fusion": {
+              "correct": 32,
+              "accuracy": 0.16,
+              "accuracy_ci95": [
+                0.115,
+                0.205
+              ],
+              "macro_f1_10_gold_classes": 0.2173103707886317,
+              "macro_f1_all_77_classes": 0.02822212607644567,
+              "predictions_outside_10_gold_classes": 154
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 53,
+              "errors": 36,
+              "coverage": 0.265,
+              "risk": 0.6792452830188679,
+              "risk_wilson_95": [
+                0.5451852014903262,
+                0.7890778592086494
+              ],
+              "aurc": 0.7156612592980913
+            },
+            "prob_margin": {
+              "accepted": 183,
+              "errors": 151,
+              "coverage": 0.915,
+              "risk": 0.825136612021858,
+              "risk_wilson_95": [
+                0.7635773187730677,
+                0.8733262932577106
+              ],
+              "aurc": 0.7687486284745194
+            },
+            "neighbors": {
+              "accepted": 200,
+              "errors": 168,
+              "coverage": 1.0,
+              "risk": 0.84,
+              "risk_wilson_95": [
+                0.782859298379329,
+                0.8843258796841298
+              ],
+              "aurc": 0.6919616955207115
+            },
+            "score_only_gate": {
+              "accepted": 70,
+              "errors": 49,
+              "coverage": 0.35,
+              "risk": 0.7,
+              "risk_wilson_95": [
+                0.5845568276122731,
+                0.79463394742362
+              ],
+              "aurc": 0.7326264096742662
+            },
+            "learned_gate": {
+              "accepted": 80,
+              "errors": 57,
+              "coverage": 0.4,
+              "risk": 0.7125,
+              "risk_wilson_95": [
+                0.6053965378701002,
+                0.8001307570773007
+              ],
+              "aurc": 0.7189211290656609
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 7
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 2
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 0
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 1
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 5
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 11
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 6
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 0
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 0
+            }
+          }
+        }
+      },
+      "paired_accuracy_change": {
+        "tfidf": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 0,
+            "second_only": 0,
+            "delta": 0.0,
+            "p_value": 1.0
+          }
+        },
+        "semantic": {
+          "estimate": 0.02,
+          "ci95": [
+            -0.015,
+            0.055
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 9,
+            "second_only": 5,
+            "delta": 0.020000000000000018,
+            "p_value": 0.4239501953125
+          }
+        },
+        "cosine_1nn": {
+          "estimate": 0.0,
+          "ci95": [
+            -0.05,
+            0.05
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 14,
+            "second_only": 14,
+            "delta": 0.0,
+            "p_value": 1.0
+          }
+        },
+        "fusion": {
+          "estimate": -0.01,
+          "ci95": [
+            -0.045,
+            0.025
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 6,
+            "second_only": 8,
+            "delta": -0.010000000000000009,
+            "p_value": 0.79052734375
+          }
+        }
+      },
+      "neighbor_ablation": {
+        "base": {
+          "coverage_delta": {
+            "estimate": 0.05,
+            "ci95": [
+              0.025,
+              0.08
+            ]
+          },
+          "aurc_delta": {
+            "estimate": -0.0031572648112109247,
+            "ci95": [
+              -0.007690561745216565,
+              0.001362996088385814
+            ]
+          }
+        },
+        "conversational": {
+          "coverage_delta": {
+            "estimate": 0.05,
+            "ci95": [
+              0.025,
+              0.08
+            ]
+          },
+          "aurc_delta": {
+            "estimate": -0.01370528060860532,
+            "ci95": [
+              -0.0241495536289355,
+              -0.0027358700651711476
+            ]
+          }
+        }
+      }
+    },
+    "jina-v5": {
+      "model": "jina-v5",
+      "encoder_name": "Jina v5 Nano (classification)",
+      "seed": 42,
+      "pairs": 200,
+      "fusion_weight": 0.4,
+      "thresholds": {
+        "max_prob": 0.3485164019485922,
+        "prob_margin": 0.04912574184466312,
+        "neighbors": 0.375,
+        "score_only_gate": 0.370514646573306,
+        "learned_gate": 0.3217215456438928
+      },
+      "english_reconstruction": {
+        "all_3080_fused_labels_match": true,
+        "all_five_score_arrays_match": true,
+        "all_acceptance_decisions_match": true
+      },
+      "data_sha256": {
+        "reviewed_pairs.jsonl": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
+        "reviewed_pairs.csv": "60496a221b0e9734d9ee8590a78ea6f561755097e222ff2f57631fcb96f67e22"
+      },
+      "bootstrap": {
+        "replicates": 10000,
+        "unit": "paired item_id",
+        "stratified_by": "ten gold intents",
+        "seed": 42
+      },
+      "variants": {
+        "base": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 21,
+              "accuracy": 0.105,
+              "accuracy_ci95": [
+                0.07,
+                0.145
+              ],
+              "macro_f1_10_gold_classes": 0.11961438635520949,
+              "macro_f1_all_77_classes": 0.015534335890286946,
+              "predictions_outside_10_gold_classes": 141
+            },
+            "cosine_1nn": {
+              "correct": 10,
+              "accuracy": 0.05,
+              "accuracy_ci95": [
+                0.025,
+                0.08
+              ],
+              "macro_f1_10_gold_classes": 0.0548499967601892,
+              "macro_f1_all_77_classes": 0.007123376202621975,
+              "predictions_outside_10_gold_classes": 151
+            },
+            "fusion": {
+              "correct": 18,
+              "accuracy": 0.09,
+              "accuracy_ci95": [
+                0.06,
+                0.125
+              ],
+              "macro_f1_10_gold_classes": 0.09399275839368004,
+              "macro_f1_all_77_classes": 0.012206851739438966,
+              "predictions_outside_10_gold_classes": 147
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 24,
+              "errors": 24,
+              "coverage": 0.12,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8620237953250198,
+                1.0
+              ],
+              "aurc": 0.9188606471433951
+            },
+            "prob_margin": {
+              "accepted": 64,
+              "errors": 58,
+              "coverage": 0.32,
+              "risk": 0.90625,
+              "risk_wilson_95": [
+                0.810171204003544,
+                0.9563217474148016
+              ],
+              "aurc": 0.9258872887560589
+            },
+            "neighbors": {
+              "accepted": 83,
+              "errors": 79,
+              "coverage": 0.415,
+              "risk": 0.9518072289156626,
+              "risk_wilson_95": [
+                0.8825414079954846,
+                0.9811013844967077
+              ],
+              "aurc": 0.9352428401841117
+            },
+            "score_only_gate": {
+              "accepted": 41,
+              "errors": 39,
+              "coverage": 0.205,
+              "risk": 0.9512195121951219,
+              "risk_wilson_95": [
+                0.8386102112962914,
+                0.986519054634831
+              ],
+              "aurc": 0.9247747118269573
+            },
+            "learned_gate": {
+              "accepted": 72,
+              "errors": 68,
+              "coverage": 0.36,
+              "risk": 0.9444444444444444,
+              "risk_wilson_95": [
+                0.8656798403400208,
+                0.9781857840186834
+              ],
+              "aurc": 0.9444866060083769
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 0
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 0
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 9
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 0
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 4
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 5
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 0
+            }
+          }
+        },
+        "conversational": {
+          "classification": {
+            "tfidf": {
+              "correct": 0,
+              "accuracy": 0.0,
+              "accuracy_ci95": [
+                0.0,
+                0.0
+              ],
+              "macro_f1_10_gold_classes": 0.0,
+              "macro_f1_all_77_classes": 0.0,
+              "predictions_outside_10_gold_classes": 200
+            },
+            "semantic": {
+              "correct": 21,
+              "accuracy": 0.105,
+              "accuracy_ci95": [
+                0.07,
+                0.14
+              ],
+              "macro_f1_10_gold_classes": 0.11090909090909089,
+              "macro_f1_all_77_classes": 0.014403778040141677,
+              "predictions_outside_10_gold_classes": 140
+            },
+            "cosine_1nn": {
+              "correct": 15,
+              "accuracy": 0.075,
+              "accuracy_ci95": [
+                0.045,
+                0.105
+              ],
+              "macro_f1_10_gold_classes": 0.07221946169772257,
+              "macro_f1_all_77_classes": 0.0093791508698341,
+              "predictions_outside_10_gold_classes": 139
+            },
+            "fusion": {
+              "correct": 20,
+              "accuracy": 0.1,
+              "accuracy_ci95": [
+                0.065,
+                0.135
+              ],
+              "macro_f1_10_gold_classes": 0.0938534278959811,
+              "macro_f1_all_77_classes": 0.012188756869607933,
+              "predictions_outside_10_gold_classes": 138
+            }
+          },
+          "routing": {
+            "max_prob": {
+              "accepted": 26,
+              "errors": 26,
+              "coverage": 0.13,
+              "risk": 1.0,
+              "risk_wilson_95": [
+                0.8712710781407847,
+                1.0
+              ],
+              "aurc": 0.9154215386468691
+            },
+            "prob_margin": {
+              "accepted": 73,
+              "errors": 65,
+              "coverage": 0.365,
+              "risk": 0.8904109589041096,
+              "risk_wilson_95": [
+                0.7983737801279477,
+                0.9434132821531936
+              ],
+              "aurc": 0.9086889255057276
+            },
+            "neighbors": {
+              "accepted": 72,
+              "errors": 66,
+              "coverage": 0.36,
+              "risk": 0.9166666666666666,
+              "risk_wilson_95": [
+                0.8298764477932348,
+                0.9612475750430503
+              ],
+              "aurc": 0.8825619881423608
+            },
+            "score_only_gate": {
+              "accepted": 48,
+              "errors": 46,
+              "coverage": 0.24,
+              "risk": 0.9583333333333334,
+              "risk_wilson_95": [
+                0.8602434412954456,
+                0.9884981065106133
+              ],
+              "aurc": 0.9093939930791657
+            },
+            "learned_gate": {
+              "accepted": 69,
+              "errors": 63,
+              "coverage": 0.345,
+              "risk": 0.9130434782608695,
+              "risk_wilson_95": [
+                0.822985016610578,
+                0.9595363787984658
+              ],
+              "aurc": 0.9114689675046991
+            }
+          },
+          "per_intent_fusion": {
+            "card_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "contactless_not_working": {
+              "rows": 20,
+              "correct": 0
+            },
+            "declined_card_payment": {
+              "rows": 20,
+              "correct": 0
+            },
+            "lost_or_stolen_card": {
+              "rows": 20,
+              "correct": 0
+            },
+            "passcode_forgotten": {
+              "rows": 20,
+              "correct": 0
+            },
+            "pending_transfer": {
+              "rows": 20,
+              "correct": 3
+            },
+            "pin_blocked": {
+              "rows": 20,
+              "correct": 0
+            },
+            "request_refund": {
+              "rows": 20,
+              "correct": 9
+            },
+            "transaction_charged_twice": {
+              "rows": 20,
+              "correct": 8
+            },
+            "transfer_not_received_by_recipient": {
+              "rows": 20,
+              "correct": 0
+            }
+          }
+        }
+      },
+      "paired_accuracy_change": {
+        "tfidf": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 0,
+            "second_only": 0,
+            "delta": 0.0,
+            "p_value": 1.0
+          }
+        },
+        "semantic": {
+          "estimate": 0.0,
+          "ci95": [
+            -0.045,
+            0.045
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 12,
+            "second_only": 12,
+            "delta": 0.0,
+            "p_value": 1.0
+          }
+        },
+        "cosine_1nn": {
+          "estimate": 0.025,
+          "ci95": [
+            -0.015,
+            0.065
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 13,
+            "second_only": 8,
+            "delta": 0.024999999999999994,
+            "p_value": 0.38331031799316406
+          }
+        },
+        "fusion": {
+          "estimate": 0.01,
+          "ci95": [
+            -0.03,
+            0.05
+          ],
+          "mcnemar_conversational_vs_base": {
+            "first_only": 11,
+            "second_only": 9,
+            "delta": 0.010000000000000009,
+            "p_value": 0.8238029479980469
+          }
+        }
+      },
+      "neighbor_ablation": {
+        "base": {
+          "coverage_delta": {
+            "estimate": 0.155,
+            "ci95": [
+              0.095,
+              0.215
+            ]
+          },
+          "aurc_delta": {
+            "estimate": 0.01971189418141961,
+            "ci95": [
+              -0.002382426487511455,
+              0.04284219471982907
+            ]
+          }
+        },
+        "conversational": {
+          "coverage_delta": {
+            "estimate": 0.105,
+            "ci95": [
+              0.055,
+              0.155
+            ]
+          },
+          "aurc_delta": {
+            "estimate": 0.0020749744255333935,
+            "ci95": [
+              -0.019867731525951993,
+              0.023581767965970134
+            ]
+          }
+        }
+      }
+    }
+  }
+}

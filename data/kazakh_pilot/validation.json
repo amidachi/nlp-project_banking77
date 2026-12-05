@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "human_review_status": "pending",
+  "pairs": 200,
+  "texts": 400,
+  "intent_counts": {
+    "card_not_working": 20,
+    "contactless_not_working": 20,
+    "declined_card_payment": 20,
+    "lost_or_stolen_card": 20,
+    "passcode_forgotten": 20,
+    "pending_transfer": 20,
+    "pin_blocked": 20,
+    "request_refund": 20,
+    "transaction_charged_twice": 20,
+    "transfer_not_received_by_recipient": 20
+  },
+  "wrapper_counts": {
+    "kk-w01": 20,
+    "kk-w02": 20,
+    "kk-w03": 20,
+    "kk-w04": 20,
+    "kk-w05": 20,
+    "kk-w06": 20,
+    "kk-w07": 20,
+    "kk-w08": 20,
+    "kk-w09": 20,
+    "kk-w10": 20
+  },
+  "origins": {
+    "llm_generated": 200
+  },
+  "human_reviewed_pairs": 0,
+  "pairs_awaiting_review": 200,
+  "unique_normalized_base_texts": 200,
+  "checks": "structural and provenance checks only; not Kazakh fluency or semantic validation",
+  "sha256": {
+    "pairs.jsonl": "be46c3847de9bd7634f3936f100941d686ffa2ebff353e439728dd92421bd88d",
+    "pairs.csv": "6f4ca35c0b1fa491bf8736f5c4a490623f7d2168556f2441816710d64ae0565f"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "encoder": {
+    "name": "BGE-small",
+    "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+    "files": {
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "onnx/model_quantized.onnx": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4"
+    },
+    "prefix": "",
+    "dimensions": 384,
+    "pad_id": 0,
+    "pad_token": "[PAD]",
+    "output": "last_hidden_state",
+    "batch": 32,
+    "pooling": "CLS"
+  },
+  "max_tokens": 128,
+  "data_sha256": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
+  "cache_signature": "e22d48bc39323ae8bb84",
+  "token_statistics": {
+    "base": {
+      "rows": 200,
+      "maximum_tokens": 56,
+      "rows_over_token_limit": 0
+    },
+    "conversational": {
+      "rows": 200,
+      "maximum_tokens": 77,
+      "rows_over_token_limit": 0
+    }
+  },
+  "l2_normalized": true,
+  "precision": "int8 ONNX",
+  "threads": 4
+}

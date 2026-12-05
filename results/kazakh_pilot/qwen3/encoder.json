@@ -1,0 +1,38 @@
+{
+  "encoder": {
+    "name": "Qwen3-Embedding-0.6B",
+    "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+    "release": "2025-06-05",
+    "repo": "onnx-community/Qwen3-Embedding-0.6B-ONNX",
+    "revision": "c25a394dd583836952667c12f008335071b3f43d",
+    "files": {
+      "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+      "onnx/model_quantized.onnx": "87cd124e0ef1fd1f223ebc283efccbaeac386d0b08344701c46975d0657b591f"
+    },
+    "prefix": "Instruct: Classify the intent of a banking customer support request.\nQuery: ",
+    "dimensions": 1024,
+    "pad_id": 151643,
+    "pad_token": "<|endoftext|>",
+    "output": "last_hidden_state",
+    "batch": 1,
+    "pooling": "last non-padding token"
+  },
+  "max_tokens": 128,
+  "data_sha256": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
+  "cache_signature": "66ff5a130eb414d2f3bb",
+  "token_statistics": {
+    "base": {
+      "rows": 200,
+      "maximum_tokens": 75,
+      "rows_over_token_limit": 0
+    },
+    "conversational": {
+      "rows": 200,
+      "maximum_tokens": 105,
+      "rows_over_token_limit": 0
+    }
+  },
+  "l2_normalized": true,
+  "precision": "int8 ONNX",
+  "threads": 4
+}

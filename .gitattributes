@@ -1,4 +1,6 @@
 data/*.csv -text
 data/categories.json -text
 data/LICENSE.txt -text
+data/kazakh_pilot/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+data/kazakh_pilot/*.jsonl -text whitespace=trailing-space,space-before-tab,cr-at-eol
 *.pdf binary

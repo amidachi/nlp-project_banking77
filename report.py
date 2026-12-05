@@ -202,6 +202,8 @@ def build(results, output):
     ensemble = json.loads((results / "modern_ensemble.json").read_text(encoding="utf-8"))
     ensemble_result = ensemble["official_test"][ensemble["selected_model"]]
     uniform_result = ensemble["official_test"]["dense-average"]
+    kazakh_path = results / "kazakh_pilot" / "summary.json"
+    kazakh = json.loads(kazakh_path.read_text(encoding="utf-8")) if kazakh_path.is_file() else None
     modern = []
     for key in ("qwen3", "embeddinggemma", "jina-v5"):
         directory = results / "modern" / key
@@ -249,6 +251,11 @@ def build(results, output):
       f"{pct(uniform_result['accuracy'])} on the full-training official-test protocol; development "
       f"selection instead chooses a single head reaching {pct(ensemble_result['accuracy'])}. "
       f"Code and results: {link(REPO, REPO)}.")
+    if kazakh:
+        p("A supplementary Kazakh pilot contains 200 synthetic query pairs covering ten intents, "
+          "with human review confirmed by a project author. English-fitted models and thresholds "
+          "are transferred without Kazakh tuning. This paired pilot probes the language-transfer "
+          "and conversational-addition limits of the same routing design (§6.7).")
     h("1 Introduction")
     p("Support systems use intent predictions to route questions to a handler. A card that has already "
       "been ordered and a question about expected delivery time can require different workflows. Every "
@@ -261,6 +268,12 @@ def build(results, output):
       "lowers wrapped-test AURC relative to a gate using classifier scores alone for each encoder. "
       "The central design is a matched ablation: fused intent predictions stay fixed while the "
       "learned gate gains labeled-neighbor agreement, isolating its contribution to acceptance decisions.")
+    if kazakh:
+        p("We also contribute a small Kazakh synthetic corpus with author-confirmed human review. "
+          "Each base query is paired with a version containing conversational additions. This extends "
+          "the reliability question to Kazakh while keeping the English-trained 77-label task fixed. "
+          "The pilot is a supplementary stress test, rather than a full translated BANKING77 benchmark.")
+    team_start = len(story)
     sub("1.1 Team")
     p("Planned responsibilities for final verification and defense are divided into three equally "
       "important workstreams:")
@@ -274,6 +287,7 @@ def build(results, output):
       "bootstrap analyses; interpret ablations and errors; review the tables, references and final report.")
     p("All three team members share responsibility for checking the scientific claims and preparing "
       "the final presentation and defense.")
+    story[team_start:] = [KeepTogether(story[team_start:])]
     h("2 Related Work")
     sub("2.1 Intent classification")
     p("Casanueva et al. [1] introduced BANKING77. Their frozen USE+ConveRT representations reach 85.19% "
@@ -361,7 +375,7 @@ def build(results, output):
 
     h("4 Dataset")
     sub("4.1 Task definition")
-    p("The input <i>x</i> is one English support message with a reference label <i>y</i> among 77 intents. "
+    p("In the main experiment, the input <i>x</i> is one English support message with a reference label <i>y</i> among 77 intents. "
       "The classifier <i>f</i>(<i>x</i>) predicts one label. The router accepts that label when "
       "<i>s</i>(<i>x</i>) ≥ τ and otherwise defers. The objective is to maximize coverage subject to "
       "observed calibration risk at most 5%.")
@@ -389,6 +403,34 @@ def build(results, output):
       "31 repeated train rows beyond the first occurrence and 25 test rows whose normalized text "
       "appears in the official train set. The main scores retain the official test and we also "
       "measure accuracy after removing those 25 rows. Ying and Thomas [16] identify potential label noise.")
+    if kazakh:
+        sub("4.3 Supplementary Kazakh corpus")
+        p("The additional corpus contains 200 base Kazakh requests and one conversational variant "
+          "per request: 200 dependent pairs and 400 texts. It is balanced at 20 base requests per "
+          "intent across ten selected categories: lost/stolen card, general card failure, contactless "
+          "failure, declined card payment, blocked card PIN, forgotten app passcode, pending transfer, "
+          "transfer not received by its recipient, double charge and refund request. These categories "
+          "provide distinct scenarios and neighboring intent boundaries. They are a chosen subset "
+          "of the original label taxonomy [1], not a representative sample of all 77 intents.")
+        p("An OpenAI conversational assistant generated the base requests as original draft scenarios, "
+          "without translating individual English BANKING77 examples. The exact backend model "
+          "identifier, temperature and random seed were not recorded. Ten archived greeting, "
+          "politeness and thanks templates construct variants as prefix + base text + suffix. "
+          "For intent index <i>i</i> and within-intent index <i>j</i>, both zero-based, template "
+          "index is (<i>j</i> + 3<i>i</i>) modulo 10. Each template occurs twice per intent.")
+        p("On 6 December 2026, Karatorgayeva Dina confirmed in the project chat that she had checked "
+          "the corpus and found it correct. We record that corpus-wide approval for all 200 pairs, "
+          "with no reported text edits. The record identifies her as reviewer and retains synthetic "
+          "origin. This is one reviewer's confirmation; a completed per-item review sheet, independent "
+          "second review and inter-annotator agreement were not collected. Automatic checks verify "
+          "unique IDs and normalized base texts, class/template counts, exact pair construction, "
+          "matching CSV/JSONL content and SHA-256 hashes. They do not certify fluency or intent semantics.")
+        table([["<b>Condition</b>","<b>Example kk-0001</b>"],
+               ["Base","Картамды автобуста жоғалтып алдым, енді не істеймін?"],
+               ["Conversational","Сәлеметсіз бе! Картамды автобуста жоғалтып алдым, енді не істеймін? Рақмет."]], [90,390])
+        p("Example pair from the Kazakh pilot. Both texts have label lost_or_stolen_card. "
+          "The original generated draft, review receipt, reviewed version and generation recipe "
+          f"are archived in {link(REPO + '/tree/main/data/kazakh_pilot', 'data/kazakh_pilot')}.","caption")
 
     h("5 Experiments")
     sub("5.1 Metrics")
@@ -431,6 +473,27 @@ def build(results, output):
       "classifier combines lexical and semantic probabilities. Routing baselines score its predictions with maximum "
       "probability, the top-two probability gap, neighbor agreement alone, or a learned score using "
       "only the two classifier-derived signals. The last comparator isolates the contribution of neighbors.")
+    if kazakh:
+        sub("5.4 Kazakh transfer protocol")
+        p("The Kazakh pilot is used only for evaluation. We reconstruct the original English-fit "
+          "heads and development-fitted gates, keep the saved lexical weights and English calibration "
+          "thresholds, and verify all 3,080 original English fused predictions, five score arrays and "
+          "acceptance decisions against saved outputs. No Kazakh label selects a model, fusion weight "
+          "or acceptance threshold. The neighbor index still contains only the 8,006 English fit rows. "
+          "All 77 output labels remain possible, although only ten gold categories occur in the pilot.")
+        p("We compare TF-IDF, each of four frozen encoders with a linear head, cosine 1-NN and the "
+          "original lexical/semantic fusion. The saved 128-token limit, task prefixes, pooling, "
+          "normalization and int8 ports are retained, including independent single-query Qwen encoding. "
+          "Token-limit exceedances are recorded per encoder and condition. Accuracy counts every "
+          "wrong 77-way prediction. Pilot macro-F1 averages only the ten represented gold categories; "
+          "an explicit all-77 macro-F1 is also saved for reproducibility.")
+        p("The primary paired change is conversational minus base accuracy. Its nominal 95% interval "
+          "uses 10,000 bootstrap draws, seed 42, sampling 20 item IDs with replacement inside each of "
+          "the ten gold categories and retaining both texts of every sampled pair. Matched routing "
+          "ablations use the same draws. These conditional intervals describe variation within this "
+          "balanced synthetic design and fixed fitted models, without correcting for multiple comparisons. "
+          "They do not quantify generator, reviewer or population uncertainty. English-calibrated "
+          "thresholds carry no 5% error guarantee for Kazakh.")
     h("6 Results")
     sub("6.1 Intent classification")
     rows = [["<b>Classifier</b>", "<b>Original accuracy</b>", "<b>Original macro-F1</b>",
@@ -644,6 +707,95 @@ def build(results, output):
       f"(McNemar <i>p</i> = {ensemble['paired_uniform_vs_original']['p_value']:.3g}). "
       "This is a predefined baseline's test result. It is distinct from the development-selected "
       "winner, and the published comparison is a single-fit point comparison with the cited studies.")
+    if kazakh:
+        sub("6.7 Kazakh pilot: language transfer and conversational additions")
+        pilot_models=kazakh["models"]
+        short_names={"bge":"BGE-small","qwen3":"Qwen3","embeddinggemma":"EmbeddingGemma","jina-v5":"Jina v5 Nano"}
+        rows=[["<b>Encoder / classifier</b>","<b>Base acc.</b>","<b>Conv. acc.</b>",
+               "<b>Conv. F1 (10)</b>","<b>Δ acc. points (95% CI)</b>"]]
+        lexical=pilot_models['bge']['variants']
+        rows.append(['English TF-IDF',pct(lexical['base']['classification']['tfidf']['accuracy']),
+                     pct(lexical['conversational']['classification']['tfidf']['accuracy']),
+                     pct(lexical['conversational']['classification']['tfidf']['macro_f1_10_gold_classes']),
+                     '0.00 [0.00, 0.00]'])
+        for key,metrics in pilot_models.items():
+            for classifier,label in [('semantic','linear head'),('cosine_1nn','cosine 1-NN'),('fusion','fusion')]:
+                base=metrics['variants']['base']['classification'][classifier]
+                conv=metrics['variants']['conversational']['classification'][classifier]
+                change=metrics['paired_accuracy_change'][classifier]
+                lo,hi=change['ci95']
+                rows.append([f"{short_names[key]} / {label}",pct(base['accuracy']),pct(conv['accuracy']),
+                             pct(conv['macro_f1_10_gold_classes']),
+                             f"{change['estimate']*100:+.2f} [{lo*100:+.2f}, {hi*100:+.2f}]"])
+        table(rows,[160,62,62,68,128])
+        p("Table 9. Kazakh pilot classification with 77 possible output labels and ten gold categories. "
+          "F1 (10) averages the ten represented categories. Δ is conversational minus base accuracy. "
+          "The nominal stratified paired bootstrap intervals condition on fixed models and corpus design.","caption")
+        best_pilot=max([(metrics['variants']['conversational']['classification'][classifier]['accuracy'],key,classifier)
+                        for key,metrics in pilot_models.items() for classifier in ['semantic','cosine_1nn','fusion']])
+        p(f"The highest observed conversational accuracy is {pct(best_pilot[0])}: EmbeddingGemma cosine "
+          "1-NN correctly classifies 41/200 queries, and also scores 41/200 on the base condition. "
+          "Its unchanged aggregate count hides 14 pairs that improve and 14 that deteriorate. "
+          "TF-IDF gets 0/200 in both conditions; all of its predicted labels lie outside the ten gold "
+          "categories. These English-fitted configurations fail this Kazakh pilot. The pilot and "
+          "official English test differ in language, scenarios, label distribution and construction, "
+          "so their score gap cannot be attributed to language alone.")
+        p("Fusion changes are -0.5 points for BGE-small, -1.5 for Qwen3, -1.0 for EmbeddingGemma and "
+          "+1.0 for Jina. All four nominal intervals include zero. The pilot therefore supplies no "
+          "clear directional accuracy effect from these conversational additions, especially given "
+          "the low baseline accuracy. This is not evidence of equivalence or immunity to conversational "
+          "wording. The ten synthetic wrappers and 200 pairs limit sensitivity and external validity.")
+        rows=[["<b>Fusion encoder</b>","<b>Base accept / errors</b>","<b>Base risk</b>",
+               "<b>Conv. accept / errors</b>","<b>Conv. cov.</b>","<b>Conv. risk</b>","<b>Conv. AURC</b>"]]
+        for key,metrics in pilot_models.items():
+            base=metrics['variants']['base']['routing']['learned_gate']
+            conv=metrics['variants']['conversational']['routing']['learned_gate']
+            rows.append([short_names[key],f"{base['accepted']} / {base['errors']}",pct(base['risk']),
+                         f"{conv['accepted']} / {conv['errors']}",pct(conv['coverage']),pct(conv['risk']),f"{conv['aurc']:.4f}"])
+        table(rows,[106,66,58,72,60,58,60])
+        p("Table 10. Gate with neighbors on Kazakh at the unchanged English thresholds. Each condition "
+          "contains 200 requests. Counts are accepted predictions followed by errors among them. "
+          "A higher coverage alone does not indicate more reliable automatic routing.","caption")
+        gemma_pilot=pilot_models['embeddinggemma']
+        gemma_risk=gemma_pilot['variants']['conversational']['routing']['learned_gate']
+        lo,hi=gemma_risk['risk_wilson_95']
+        p(f"EmbeddingGemma's gate accepts {gemma_risk['accepted']}/200 conversational requests and "
+          f"misroutes {gemma_risk['errors']}; accepted error is {pct(gemma_risk['risk'])} "
+          f"(nominal Wilson 95% CI {pct(lo)}-{pct(hi)}). BGE-small and Qwen3 misclassify every "
+          "accepted conversational request at their frozen learned-gate thresholds. None of the 20 "
+          "encoder-policy combinations reaches 5% observed error in this condition: the lowest "
+          "accepted error is 36/53 = 67.92%, from EmbeddingGemma maximum probability. English "
+          "calibration is therefore inadequate for this pilot.")
+        rows=[["<b>Fusion encoder</b>","<b>Without neighbors AURC</b>","<b>With neighbors AURC</b>",
+               "<b>Δ AURC (95% CI)</b>"]]
+        for key,metrics in pilot_models.items():
+            conv=metrics['variants']['conversational']['routing']
+            stat=metrics['neighbor_ablation']['conversational']['aurc_delta']
+            lo,hi=stat['ci95']
+            rows.append([short_names[key],f"{conv['score_only_gate']['aurc']:.5f}",f"{conv['learned_gate']['aurc']:.5f}",
+                         f"{stat['estimate']:+.5f} [{lo:+.5f}, {hi:+.5f}]"])
+        table(rows,[108,91,91,190])
+        p("Table 11. Kazakh conversational-condition ablation. Δ is the gate with neighbors minus "
+          "the gate without them, with nominal stratified paired bootstrap intervals. Negative "
+          "values indicate improved ranking. All five policies' full metrics and per-row decisions "
+          "are saved in the repository.","caption")
+        p("Neighbor agreement improves EmbeddingGemma AURC but worsens the BGE-small and Qwen3 "
+          "point scores; Jina's interval includes zero. Even the improved EmbeddingGemma ranking "
+          "coexists with high accepted error. Relative ranking gains and reliable cross-language "
+          "acceptance are different properties. This additional experiment is a failure analysis "
+          "of English-only transfer, not a successful Kazakh deployment or a state-of-the-art claim. "
+          "Kazakh-labeled training or adaptation, separate target-language calibration and a new "
+          "independent evaluation corpus remain necessary follow-ups.")
+        token_records=[]
+        for key in pilot_models:
+            token_records.append(json.loads((results/'kazakh_pilot'/key/'encoder.json').read_text(encoding='utf-8')))
+        if all(stats['rows_over_token_limit']==0 for record in token_records for stats in record['token_statistics'].values()):
+            p("No pilot text exceeds the 128-token limit with its encoder's task prefix. A separate "
+              "fresh-encoding audit reproduces the original English vectors in identical complete "
+              "quantization batches, with minimum cosine similarity above 0.9999 for each encoder. "
+              "These checks reduce implementation concerns but do not certify the synthetic corpus "
+              "as representative of natural Kazakh customer messages.")
+
     h("7 Conclusion")
     p(f"On the constructed polite-query test, the highest observed classifier accuracy is "
       f"{pct(best_classifier['wrapped'])} from {best_classifier['name']} with {best_classifier['method']}. "
@@ -661,6 +813,13 @@ def build(results, output):
       f"distinguished from meeting a test-time error target. The empirical 5% calibration constraint "
       f"provides no population-risk guarantee; repeated splits and real conversational inputs would "
       f"test the stability of these single-split results.")
+    if kazakh:
+        p("The supplementary Kazakh corpus adds 200 synthetic pairs with author-confirmed human "
+          "review. The English-fitted models transfer poorly: the best tested conversational "
+          "classifier reaches 20.5%, and the frozen English acceptance thresholds fail the nominal "
+          "5% error target. Within Kazakh, the fusion classifiers' conversational-minus-base intervals "
+          "all include zero. The pilot strengthens the reliability analysis by separating this "
+          "inconclusive wording effect from the practical failure of unadapted cross-language routing.")
 
     h("References")
     references = [
