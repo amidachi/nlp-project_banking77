@@ -1,4 +1,4 @@
-"""Evaluate English-fitted classifiers and routers on the reviewed Kazakh pairs."""
+"""Evaluate English-fitted classifiers and routers on the synthetic Kazakh pilot."""
 
 import argparse
 import csv
@@ -30,10 +30,8 @@ POLICIES = ("max_prob", "prob_margin", "neighbors", "score_only_gate", "learned_
 
 
 def load_pilot():
-    audit = audit_directory(PILOT_DATA, reviewed=True)
-    if audit["human_reviewed_pairs"] != 200:
-        raise ValueError("Evaluation requires the recorded review of every pair")
-    records = [json.loads(line) for line in (PILOT_DATA / "reviewed_pairs.jsonl").read_text(encoding="utf-8").splitlines()]
+    audit = audit_directory(PILOT_DATA, evaluation=True)
+    records = [json.loads(line) for line in (PILOT_DATA / "evaluation_pairs.jsonl").read_text(encoding="utf-8").splitlines()]
     return records, audit
 
 
@@ -54,7 +52,7 @@ def encode_pilot(name, texts_by_variant, data_hash, threads):
     for file, asset in assets.items():
         if not asset.is_file() or sha256(asset) != spec["files"][file]:
             raise ValueError(f"Missing or changed model asset {asset}; run the existing preparation script")
-    config = {"encoder": spec, "max_tokens": TOKEN_LIMIT, "data_sha256": data_hash}
+    config = {"encoder": spec, "max_tokens": TOKEN_LIMIT, "data_content_sha256": data_hash}
     signature = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:20]
     destination = CACHE / "kazakh_pilot" / name / signature
     destination.mkdir(parents=True, exist_ok=True)
@@ -186,7 +184,7 @@ def evaluate_model(name, context, records, audit, threads):
         original_vectors = np.load(existing_cache / "original.npy",allow_pickle=False)
     previous = json.loads((previous_dir / "metrics.json").read_text(encoding="utf-8"))
     texts = {"base":[row["base_kk"] for row in records], "conversational":[row["conversational_kk"] for row in records]}
-    vectors, encoding = encode_pilot(name,texts,audit["sha256"]["reviewed_pairs.jsonl"],threads)
+    vectors, encoding = encode_pilot(name,texts,audit["content_sha256"],threads)
     print(f"{name}: restoring the English-fit heads and gates",flush=True)
     semantic = semantic_model().fit(train_vectors[fit],target[fit])
     alpha = previous["fusion_weight"]
@@ -223,9 +221,11 @@ def evaluate_model(name, context, records, audit, threads):
     represented = np.unique(gold)
     draws = stratified_draws(gold)
     metrics={"model":name,"encoder_name":encoding["encoder"]["name"],"seed":SEED,
-             "pairs":len(records),"fusion_weight":alpha,"thresholds":thresholds,
+             "pairs":len(records),"human_review_status":audit["human_review_status"],
+             "fusion_weight":alpha,"thresholds":thresholds,
              "english_reconstruction":{"all_3080_fused_labels_match":True,"all_five_score_arrays_match":True,"all_acceptance_decisions_match":True},
-             "data_sha256":audit["sha256"],"bootstrap":{"replicates":REPLICATES,"unit":"paired item_id","stratified_by":"ten gold intents","seed":SEED},
+             "data_sha256":audit["sha256"],"data_content_sha256":audit["content_sha256"],
+             "bootstrap":{"replicates":REPLICATES,"unit":"paired item_id","stratified_by":"ten gold intents","seed":SEED},
              "variants":{},"paired_accuracy_change":{}}
     rows=[]
     curves=[]

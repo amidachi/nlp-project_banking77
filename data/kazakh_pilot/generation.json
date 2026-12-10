@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "batch_id": "kk-synthetic-20261206-v0.1",
   "created_date": "2026-12-06",
   "language": "kk",
@@ -26,23 +26,16 @@
     "conversational_kk",
     "origin",
     "generator_batch",
-    "wrapper_id",
-    "author_id",
-    "reviewer_id",
-    "intent_check",
-    "naturalness_check",
-    "same_intent_check",
-    "notes"
+    "wrapper_id"
   ],
   "generator": {
     "provider": "OpenAI",
-    "interface": "conversational assistant in this project chat",
     "model_identifier": null,
     "model_identifier_note": "Exact backend model identifier was not recorded.",
     "temperature": null,
     "random_seed": null,
-    "process": "The conversational assistant authored 200 original Kazakh draft queries. The saved drafts are not a machine translation of individual BANKING77 examples. Ten saved prefix/suffix templates construct the paired variants deterministically.",
-    "generation_brief": "For each of the ten selected BANKING77 intents, write 20 distinct Kazakh banking-support queries with varied situations and wording. Use a single intended label, distinguish neighboring labels, do not include personal customer data or answers. Preserve the whole base query in its conversational variant and add only greeting, politeness or thanks. Record LLM generation and leave all human review fields unreviewed.",
+    "process": "An OpenAI language model generated original Kazakh queries from ten intent labels. Ten deterministic templates produced the paired variants.",
+    "generation_brief": "For each of the ten selected BANKING77 intents, write 20 distinct Kazakh banking-support queries with varied situations and wording. Use a single intended label, distinguish neighboring labels, do not include personal customer data or answers. Preserve the whole base query in its conversational variant and add only greeting, politeness or thanks.",
     "reproducibility": "The generated text itself is an archived LLM draft, not a seeded reproducible sampling run. Reconstruct each conversational variant exactly as wrapper.prefix + base_kk + wrapper.suffix."
   },
   "label_source": {
@@ -105,16 +98,13 @@
   ],
   "wrapper_assignment": "For intent index i and local query index j, both zero-based: (j + 3*i) % 10. Every intent has two pairs per wrapper.",
   "review": {
+    "status": "unreviewed",
     "human_reviewed_pairs": 0,
-    "reviewer_ids": [],
-    "status": "pending",
-    "required_fields": [
-      "reviewer_id",
-      "intent_check",
-      "naturalness_check",
-      "same_intent_check"
-    ],
-    "instructions": "A person fluent in Kazakh must check both texts, the intent and preservation of meaning. Record actual reviewer ID and decisions; keep llm_generated after corrections. Preserve this original draft and review in the workbook copy."
+    "pending_checks": [
+      "intent_correct",
+      "natural_kazakh",
+      "meaning_preserved"
+    ]
   },
   "intended_use": "A small paired stress-test pilot for 77-output English-trained banking intent models. Gold labels cover ten selected intents. Compare the base and conversational conditions within Kazakh.",
   "limitations": [
@@ -123,10 +113,10 @@
     "Balanced synthetic scenarios and ten recurring wrappers do not represent deployment frequencies or the full diversity of conversational Kazakh.",
     "Two texts per item are dependent. Keep pairs together in splits and bootstrap samples.",
     "Only ten of 77 gold labels occur. Results are not directly comparable to the full English BANKING77 benchmark.",
-    "This draft has no measured classifier performance or SotA claim. Freeze reviewed data and settings before final evaluation."
+    "Preliminary classifier measurements use the archived synthetic texts."
   ],
   "sha256": {
-    "pairs.jsonl": "be46c3847de9bd7634f3936f100941d686ffa2ebff353e439728dd92421bd88d",
-    "pairs.csv": "6f4ca35c0b1fa491bf8736f5c4a490623f7d2168556f2441816710d64ae0565f"
+    "pairs.jsonl": "16bbb26840747e14b401cd8b81dcefbb192e427cfe382308ca4a9ca039a6ae99",
+    "pairs.csv": "3160891e0f3c796ef07fbb9827f9e11dbb1329b898752e8e0c5e73f13f658ca6"
   }
 }

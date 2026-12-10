@@ -253,7 +253,7 @@ def build(results, output):
       f"Code and results: {link(REPO, REPO)}.")
     if kazakh:
         p("A supplementary Kazakh pilot contains 200 synthetic query pairs covering ten intents, "
-          "with human review confirmed by a project author. English-fitted models and thresholds "
+          "without documented human annotation. English-fitted models and thresholds "
           "are transferred without Kazakh tuning. This paired pilot probes the language-transfer "
           "and conversational-addition limits of the same routing design (§6.7).")
     h("1 Introduction")
@@ -269,25 +269,10 @@ def build(results, output):
       "The central design is a matched ablation: fused intent predictions stay fixed while the "
       "learned gate gains labeled-neighbor agreement, isolating its contribution to acceptance decisions.")
     if kazakh:
-        p("We also contribute a small Kazakh synthetic corpus with author-confirmed human review. "
+        p("We also construct a small, unreviewed Kazakh synthetic corpus. "
           "Each base query is paired with a version containing conversational additions. This extends "
           "the reliability question to Kazakh while keeping the English-trained 77-label task fixed. "
           "The pilot is a supplementary stress test, rather than a full translated BANKING77 benchmark.")
-    team_start = len(story)
-    sub("1.1 Team")
-    p("Planned responsibilities for final verification and defense are divided into three equally "
-      "important workstreams:")
-    p(f"<b>{AUTHORS[0]} - research design and data.</b> Validate the task definition, dataset source "
-      "and license, duplicate handling, data splits and polite transformations; review the dataset "
-      "description and its assumptions.")
-    p(f"<b>{AUTHORS[1]} - models and reproducibility.</b> Review the classifier, encoder and ensemble "
-      "implementations; reproduce the model comparisons and verify configurations, asset versions "
-      "and reproducibility commands.")
-    p(f"<b>{AUTHORS[2]} - evaluation and reporting.</b> Verify metrics, calibration and paired "
-      "bootstrap analyses; interpret ablations and errors; review the tables, references and final report.")
-    p("All three team members share responsibility for checking the scientific claims and preparing "
-      "the final presentation and defense.")
-    story[team_start:] = [KeepTogether(story[team_start:])]
     h("2 Related Work")
     sub("2.1 Intent classification")
     p("Casanueva et al. [1] introduced BANKING77. Their frozen USE+ConveRT representations reach 85.19% "
@@ -412,24 +397,22 @@ def build(results, output):
           "transfer not received by its recipient, double charge and refund request. These categories "
           "provide distinct scenarios and neighboring intent boundaries. They are a chosen subset "
           "of the original label taxonomy [1], not a representative sample of all 77 intents.")
-        p("An OpenAI conversational assistant generated the base requests as original draft scenarios, "
+        p("An OpenAI language model generated the base requests as original draft scenarios, "
           "without translating individual English BANKING77 examples. The exact backend model "
           "identifier, temperature and random seed were not recorded. Ten archived greeting, "
           "politeness and thanks templates construct variants as prefix + base text + suffix. "
           "For intent index <i>i</i> and within-intent index <i>j</i>, both zero-based, template "
           "index is (<i>j</i> + 3<i>i</i>) modulo 10. Each template occurs twice per intent.")
-        p("On 6 December 2026, Karatorgayeva Dina confirmed in the project chat that she had checked "
-          "the corpus and found it correct. We record that corpus-wide approval for all 200 pairs, "
-          "with no reported text edits. The record identifies her as reviewer and retains synthetic "
-          "origin. This is one reviewer's confirmation; a completed per-item review sheet, independent "
-          "second review and inter-annotator agreement were not collected. Automatic checks verify "
+        p("The Kazakh pilot is synthetic and unreviewed. No documented per-item human annotation "
+          "or independent second annotation is available, and inter-annotator agreement was not "
+          "measured. Automatic checks verify "
           "unique IDs and normalized base texts, class/template counts, exact pair construction, "
           "matching CSV/JSONL content and SHA-256 hashes. They do not certify fluency or intent semantics.")
         table([["<b>Condition</b>","<b>Example kk-0001</b>"],
                ["Base","Картамды автобуста жоғалтып алдым, енді не істеймін?"],
                ["Conversational","Сәлеметсіз бе! Картамды автобуста жоғалтып алдым, енді не істеймін? Рақмет."]], [90,390])
         p("Example pair from the Kazakh pilot. Both texts have label lost_or_stolen_card. "
-          "The original generated draft, review receipt, reviewed version and generation recipe "
+          "The generated draft, annotation status, evaluation snapshot and generation recipe "
           f"are archived in {link(REPO + '/tree/main/data/kazakh_pilot', 'data/kazakh_pilot')}.","caption")
 
     h("5 Experiments")
@@ -814,8 +797,8 @@ def build(results, output):
       f"provides no population-risk guarantee; repeated splits and real conversational inputs would "
       f"test the stability of these single-split results.")
     if kazakh:
-        p("The supplementary Kazakh corpus adds 200 synthetic pairs with author-confirmed human "
-          "review. The English-fitted models transfer poorly: the best tested conversational "
+        p("The supplementary Kazakh corpus contains 200 synthetic, unreviewed pairs. "
+          "The English-fitted models transfer poorly: the best tested conversational "
           "classifier reaches 20.5%, and the frozen English acceptance thresholds fail the nominal "
           "5% error target. Within Kazakh, the fusion classifiers' conversational-minus-base intervals "
           "all include zero. The pilot strengthens the reliability analysis by separating this "

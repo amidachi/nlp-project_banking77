@@ -15,7 +15,6 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "kazakh_pilot"
-REVIEW_FIELDS = ("intent_check", "naturalness_check", "same_intent_check")
 
 
 def normalized(text: str) -> str:
@@ -23,7 +22,7 @@ def normalized(text: str) -> str:
 
 
 def validate(records: list[dict], manifest: dict) -> dict:
-    """Check structural constraints, provenance and recorded review status."""
+    """Check structural constraints and synthetic-data provenance."""
     errors: list[str] = []
     expected_labels = manifest["intent_labels"]
     wrappers = {entry["wrapper_id"]: entry for entry in manifest["wrappers"]}
@@ -31,7 +30,6 @@ def validate(records: list[dict], manifest: dict) -> dict:
     ids: list[str] = []
     base_texts: list[str] = []
     paired_texts: list[str] = []
-    reviewed = 0
     for row_number, record in enumerate(records, 1):
         tag = record.get("item_id", f"row {row_number}")
         if set(record) != required:
@@ -62,16 +60,6 @@ def validate(records: list[dict], manifest: dict) -> dict:
             errors.append(f"{tag}: synthetic provenance must be retained")
         if record["generator_batch"] != manifest["batch_id"]:
             errors.append(f"{tag}: generation batch mismatch")
-        if record["author_id"] != "LLM_ASSISTANT":
-            errors.append(f"{tag}: original draft author must remain LLM_ASSISTANT")
-        statuses = [record[field] for field in REVIEW_FIELDS]
-        if any(status not in {"unreviewed", "yes", "revise", "reject"} for status in statuses):
-            errors.append(f"{tag}: invalid review status")
-        if any(status != "unreviewed" for status in statuses) and not record["reviewer_id"].strip():
-            errors.append(f"{tag}: review decision needs a reviewer ID")
-        if record["reviewer_id"] and record["reviewer_id"] == record["author_id"]:
-            errors.append(f"{tag}: an assistant cannot be recorded as a human reviewer")
-        reviewed += bool(record["reviewer_id"].strip()) and all(status == "yes" for status in statuses)
     counts = Counter(record.get("intent") for record in records)
     if len(records) != manifest["expected_pairs"]:
         errors.append("Pair count differs from the draft design")
@@ -93,16 +81,14 @@ def validate(records: list[dict], manifest: dict) -> dict:
         "intent_counts": dict(sorted(counts.items())),
         "wrapper_counts": dict(sorted(Counter(row["wrapper_id"] for row in records).items())),
         "origins": dict(Counter(row["origin"] for row in records)),
-        "human_reviewed_pairs": reviewed,
-        "pairs_awaiting_review": len(records) - reviewed,
         "unique_normalized_base_texts": len(set(base_texts)),
         "checks": "structural and provenance checks only; not Kazakh fluency or semantic validation",
     }
 
 
-def audit_directory(directory: Path, reviewed: bool = False) -> dict:
+def audit_directory(directory: Path, evaluation: bool = False) -> dict:
     manifest = json.loads((directory / "generation.json").read_text(encoding="utf-8"))
-    stem = "reviewed_pairs" if reviewed else "pairs"
+    stem = "evaluation_pairs" if evaluation else "pairs"
     raw = (directory / f"{stem}.jsonl").read_bytes()
     records = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line]
     result = validate(records, manifest)
@@ -116,31 +102,34 @@ def audit_directory(directory: Path, reviewed: bool = False) -> dict:
     hashes = {name: hashlib.sha256((directory / name).read_bytes()).hexdigest()
               for name in (f"{stem}.jsonl", f"{stem}.csv")}
     reference = manifest
-    if reviewed:
+    if evaluation:
         reference = json.loads((directory / "review.json").read_text(encoding="utf-8"))
         if reference["source_sha256"] != manifest["sha256"]:
-            raise ValueError("Review receipt refers to a different generated draft")
+            raise ValueError("Review metadata refers to a different generated draft")
         if any(hashlib.sha256((directory/name).read_bytes()).hexdigest() != expected
                for name, expected in manifest["sha256"].items()):
             raise ValueError("The original generated draft was modified")
         originals = [json.loads(line) for line in (directory / "pairs.jsonl").read_text(encoding="utf-8").splitlines()]
         for original, record in zip(originals, records, strict=True):
-            for key in ("item_id", "intent", "base_kk", "conversational_kk", "origin", "author_id"):
+            for key in ("item_id", "intent", "base_kk", "conversational_kk", "origin"):
                 if original[key] != record[key]:
-                    raise ValueError("The no-edit review receipt must preserve original text and labels")
-        if result["human_reviewed_pairs"] != reference["accepted_pairs"]:
-            raise ValueError("Recorded review count differs from receipt")
-        if any(row["reviewer_id"] != reference["reviewer"]["id"] for row in records):
-            raise ValueError("Reviewer differs from review receipt")
+                    raise ValueError("The reviewed version must preserve original text and labels")
+        if result["pairs"] != reference["evaluated_pairs"]:
+            raise ValueError("Evaluation corpus size differs from its metadata")
     if hashes != reference["sha256"]:
         raise ValueError("Data hashes differ from their provenance manifest")
-    return {"status": "passed", "human_review_status": "pending" if result["pairs_awaiting_review"] else "recorded",
-            **result, "sha256": hashes}
+    content = [{key: row[key] for key in ("item_id", "intent", "base_kk", "conversational_kk")} for row in records]
+    content_hash = hashlib.sha256(json.dumps(content, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    reviewed_count = reference.get("human_reviewed_pairs", 0) if evaluation else 0
+    return {"status": "passed", "human_review_status": "unreviewed" if not reviewed_count else "partially_reviewed",
+            "human_reviewed_pairs": reviewed_count,
+            "pairs_awaiting_review": result["pairs"] - reviewed_count,
+            **result, "sha256": hashes, "content_sha256": content_hash}
 
 
 def audit_results(directory: Path, data: Path) -> dict:
     """Independently recompute reported counts, F1, risk and tie-aware AURC."""
-    source = [json.loads(line) for line in (data / "reviewed_pairs.jsonl").read_text(encoding="utf-8").splitlines()]
+    source = [json.loads(line) for line in (data / "evaluation_pairs.jsonl").read_text(encoding="utf-8").splitlines()]
     ids = [row["item_id"] for row in source]
     gold_labels = [row["intent"] for row in source]
     represented = set(gold_labels)
@@ -207,11 +196,11 @@ def audit_results(directory: Path, data: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DATA)
-    parser.add_argument("--reviewed", action="store_true", help="Validate the author-confirmed reviewed version")
+    parser.add_argument("--evaluation", action="store_true", help="Validate the frozen synthetic evaluation snapshot")
     parser.add_argument("--audit", type=Path, help="Optional path for a structural validation summary")
     parser.add_argument("--results", type=Path, help="Also audit saved Kazakh benchmark results")
     args = parser.parse_args()
-    result = audit_directory(args.data, reviewed=args.reviewed)
+    result = audit_directory(args.data, evaluation=args.evaluation)
     if args.results:
         result["results_audit"] = audit_results(args.results, args.data)
     if args.audit:

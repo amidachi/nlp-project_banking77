@@ -19,8 +19,7 @@
     "pooling": "exported sentence_embedding"
   },
   "max_tokens": 128,
-  "data_sha256": "cc583bdf4df6dddd08cdce87fd6857ca3cd739e87757eda98c1b563fdadfe0f7",
-  "cache_signature": "693397704d6083fcef01",
+  "cache_signature": "ace6bda24c7644c5bd5c",
   "token_statistics": {
     "base": {
       "rows": 200,
@@ -35,5 +34,6 @@
   },
   "l2_normalized": true,
   "precision": "int8 ONNX",
-  "threads": 4
+  "threads": 4,
+  "data_content_sha256": "4a171999ed5c3fcff5441f0e7e20135e20d74e8ee95a31e1e7215c1abed650e5"
 }

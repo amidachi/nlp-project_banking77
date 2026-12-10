@@ -1,6 +1,8 @@
 {
   "status": "passed",
-  "human_review_status": "pending",
+  "human_review_status": "unreviewed",
+  "human_reviewed_pairs": 0,
+  "pairs_awaiting_review": 200,
   "pairs": 200,
   "texts": 400,
   "intent_counts": {
@@ -30,12 +32,11 @@
   "origins": {
     "llm_generated": 200
   },
-  "human_reviewed_pairs": 0,
-  "pairs_awaiting_review": 200,
   "unique_normalized_base_texts": 200,
   "checks": "structural and provenance checks only; not Kazakh fluency or semantic validation",
   "sha256": {
-    "pairs.jsonl": "be46c3847de9bd7634f3936f100941d686ffa2ebff353e439728dd92421bd88d",
-    "pairs.csv": "6f4ca35c0b1fa491bf8736f5c4a490623f7d2168556f2441816710d64ae0565f"
-  }
+    "pairs.jsonl": "16bbb26840747e14b401cd8b81dcefbb192e427cfe382308ca4a9ca039a6ae99",
+    "pairs.csv": "3160891e0f3c796ef07fbb9827f9e11dbb1329b898752e8e0c5e73f13f658ca6"
+  },
+  "content_sha256": "4a171999ed5c3fcff5441f0e7e20135e20d74e8ee95a31e1e7215c1abed650e5"
 }
