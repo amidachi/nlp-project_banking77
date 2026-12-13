@@ -101,7 +101,7 @@ These extensions were added after the initial test evaluation. Fusion weights an
 
 A supplementary [Kazakh pilot](data/kazakh_pilot/) contains **200 synthetic query pairs** across ten selected BANKING77 intents, with 20 base queries per intent. Each conversational variant preserves its full base query and adds one of ten saved greeting and politeness patterns. The 400 texts represent 200 dependent pairs.
 
-No item-level human ratings are recorded for the evaluated pairs. The [generation manifest](data/kazakh_pilot/generation.json) records the available provenance, templates and hashes. The [evaluation manifest](data/kazakh_pilot/review.json) identifies the exact version evaluated.
+Karatorgayeva Dina reviewed all 200 pairs for intent accuracy, natural Kazakh and preservation of meaning. She accepted all 200 unchanged (0 revisions, 0 rejections). The record contains aggregate outcomes from one reviewer. The [generation manifest](data/kazakh_pilot/generation.json) records the available provenance, templates and hashes. The [evaluation manifest](data/kazakh_pilot/review.json) identifies the exact version evaluated.
 
 Restricting the 1-NN retrieval index to the ten represented intents increases EmbeddingGemma accuracy on conversational queries from 41/200 (20.5%) to 96/200 (48%). The smaller index assumes prior knowledge of the available intents. [Label-space and representation diagnostics](results/diagnostics.json)
 
@@ -182,7 +182,7 @@ Qwen's dynamic-int8 export uses batch size 1. A controlled probe found that the 
 | [modern_benchmark.py](modern_benchmark.py) | Pinned 2025-2026 encoders and the same classification/routing protocol |
 | [kazakh_pilot.py](kazakh_pilot.py) | Structural/provenance validation of the generated corpus and frozen evaluation snapshot |
 | [kazakh_benchmark.py](kazakh_benchmark.py) | English-frozen evaluation on 200 Kazakh query pairs |
-| [data/kazakh_pilot/](data/kazakh_pilot/) | Synthetic pairs, generation recipe, pending annotation status and hashes |
+| [data/kazakh_pilot/](data/kazakh_pilot/) | Synthetic pairs, generation recipe, human review summary and hashes |
 | [results/kazakh_pilot/](results/kazakh_pilot/) | Per-encoder predictions, risk-coverage curves, metrics and paired bootstrap intervals |
 | [results/modern/](results/modern/) | Per-encoder metrics, paired predictions, risk-coverage curves, manifests and bootstrap intervals |
 | [results/metrics.json](results/metrics.json) | Metrics, thresholds, confidence intervals, tests and per-intent analysis |

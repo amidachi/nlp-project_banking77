@@ -304,7 +304,7 @@ def build(results, output):
           f"bound, it accepts {pct(gemma_aug['coverage']['mean'])} of requests at "
           f"{pct(gemma_aug['risk']['mean'])} mean accepted error.")
     if kazakh:
-        p("On 200 synthetic Kazakh pairs across ten intents, the strongest "
+        p("On 200 synthetic Kazakh pairs reviewed by one author across ten intents, the strongest "
           "77-way classifier identifies the correct intent in 41 conversational requests.")
     h("1 Introduction")
     p("Support systems use intent predictions to route questions to a handler. A card that has already "
@@ -455,11 +455,11 @@ def build(results, output):
           "politeness and thanks templates construct variants as prefix + base text + suffix. "
           "For intent index <i>i</i> and within-intent index <i>j</i>, both zero-based, template "
           "index is (<i>j</i> + 3<i>i</i>) modulo 10. Each template occurs twice per intent.")
-        p("The Kazakh pilot is synthetic. No documented per-item human annotation "
-          "or independent second annotation is available, and inter-annotator agreement was not "
-          "measured. Automatic checks verify "
-          "unique IDs and normalized base texts, class/template counts, exact pair construction, "
-          "matching CSV/JSONL content and SHA-256 hashes. They do not certify fluency or intent semantics.")
+        p("Karatorgayeva Dina reviewed all 200 synthetic pairs for correct intent labels, natural "
+          "Kazakh in both texts and preservation of meaning. She accepted all 200 unchanged "
+          "(0 revisions, 0 rejections). We report aggregate outcomes from one reviewer. "
+          "Inter-annotator agreement was not measured. Automated checks verify unique IDs and "
+          "base texts, class and template counts, pair construction, CSV/JSONL consistency and SHA-256 hashes.")
         table([["<b>Condition</b>","<b>Example kk-0001</b>"],
                ["Base","Картамды автобуста жоғалтып алдым, енді не істеймін?"],
                ["Conversational","Сәлеметсіз бе! Картамды автобуста жоғалтып алдым, енді не істеймін? Рақмет."]], [90,390])
@@ -1018,7 +1018,7 @@ def build(results, output):
       f"{pct(uniform_result['accuracy'])}. These accuracies are comparable to the published "
       "SPACE-3 score of 94.94%. Its per-request predictions were unavailable for paired testing.")
     if kazakh:
-        p("On 200 synthetic Kazakh pairs without documented item-level ratings, the strongest 77-way conversational "
+        p("On 200 human-reviewed synthetic Kazakh pairs, the strongest 77-way conversational "
           "classifier reaches 20.5%. The paired intervals for wording effects include zero. "
           "The English thresholds fail the 5% target, and local threshold adjustment alone "
           "does not resolve the transfer problem.")

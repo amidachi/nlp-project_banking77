@@ -120,8 +120,21 @@ def audit_directory(directory: Path, evaluation: bool = False) -> dict:
         raise ValueError("Data hashes differ from their provenance manifest")
     content = [{key: row[key] for key in ("item_id", "intent", "base_kk", "conversational_kk")} for row in records]
     content_hash = hashlib.sha256(json.dumps(content, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
-    reviewed_count = reference.get("human_reviewed_pairs", 0) if evaluation else 0
-    return {"status": "passed", "human_review_status": "unreviewed" if not reviewed_count else "partially_reviewed",
+    review = manifest["review"]
+    if evaluation and (reference["content_sha256"] != content_hash or
+                       any(reference.get(k) != value for k, value in review.items())):
+        raise ValueError("Evaluation snapshot and source review differ")
+    reviewed_count = review["human_reviewed_pairs"]
+    outcomes = review["outcomes"]
+    if (set(outcomes) != {"accepted_without_changes", "revise", "reject"} or
+            any(type(n) is not int or n < 0 for n in outcomes.values()) or
+            sum(outcomes.values()) != reviewed_count or not 0 <= reviewed_count <= result["pairs"]):
+        raise ValueError("Invalid human review totals")
+    status = "human_reviewed" if reviewed_count == result["pairs"] else (
+        "partially_reviewed" if reviewed_count else "unreviewed")
+    if review["status"] != status:
+        raise ValueError("Review status differs from reviewed count")
+    return {"status": "passed", "human_review_status": status,
             "human_reviewed_pairs": reviewed_count,
             "pairs_awaiting_review": result["pairs"] - reviewed_count,
             **result, "sha256": hashes, "content_sha256": content_hash}
@@ -135,11 +148,14 @@ def audit_results(directory: Path, data: Path) -> dict:
     represented = set(gold_labels)
     all_labels = set(json.loads((ROOT / "data" / "categories.json").read_text(encoding="utf-8")))
     summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+    review = json.loads((data / "review.json").read_text(encoding="utf-8"))
+    if summary["review"] != review or summary["protocol"] != review["frozen_evaluation_design"]:
+        raise ValueError("Stale review metadata in benchmark summary")
     checked = {}
     for name in ("bge", "qwen3", "embeddinggemma", "jina-v5"):
         folder = directory / name
         metrics = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
-        if metrics != summary["models"][name]:
+        if metrics != summary["models"][name] or metrics["human_review_status"] != review["status"]:
             raise ValueError(f"Summary differs from model metrics: {name}")
         with (folder / "predictions.csv").open(encoding="utf-8", newline="") as stream:
             rows = list(csv.DictReader(stream))

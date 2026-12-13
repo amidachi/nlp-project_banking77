@@ -3,7 +3,7 @@
   "batch_id": "kk-synthetic-20261206-v0.1",
   "created_date": "2026-12-06",
   "language": "kk",
-  "status": "synthetic_draft_awaiting_human_review",
+  "status": "synthetic_human_reviewed",
   "expected_pairs": 200,
   "expected_texts": 400,
   "base_queries_per_intent": 20,
@@ -98,18 +98,26 @@
   ],
   "wrapper_assignment": "For intent index i and local query index j, both zero-based: (j + 3*i) % 10. Every intent has two pairs per wrapper.",
   "review": {
-    "status": "unreviewed",
-    "human_reviewed_pairs": 0,
-    "pending_checks": [
+    "status": "human_reviewed",
+    "human_reviewed_pairs": 200,
+    "reviewer": "Karatorgayeva Dina",
+    "record_type": "single_author_aggregate",
+    "criteria": [
       "intent_correct",
       "natural_kazakh",
       "meaning_preserved"
-    ]
+    ],
+    "outcomes": {
+      "accepted_without_changes": 200,
+      "revise": 0,
+      "reject": 0
+    },
+    "pending_checks": []
   },
   "intended_use": "A small paired stress-test pilot for 77-output English-trained banking intent models. Gold labels cover ten selected intents. Compare the base and conversational conditions within Kazakh.",
   "limitations": [
     "Not real bank customer messages and not a human-authored corpus.",
-    "Kazakh fluency, intent correctness and pair equivalence have not been human-validated.",
+    "One project author reviewed all pairs. Only aggregate outcomes are available. Inter-annotator agreement was not measured.",
     "Balanced synthetic scenarios and ten recurring wrappers do not represent deployment frequencies or the full diversity of conversational Kazakh.",
     "Two texts per item are dependent. Keep pairs together in splits and bootstrap samples.",
     "Only ten of 77 gold labels occur. Results are not directly comparable to the full English BANKING77 benchmark.",
