@@ -113,7 +113,7 @@ def audit_directory(directory: Path, evaluation: bool = False) -> dict:
         for original, record in zip(originals, records, strict=True):
             for key in ("item_id", "intent", "base_kk", "conversational_kk", "origin"):
                 if original[key] != record[key]:
-                    raise ValueError("The reviewed version must preserve original text and labels")
+                    raise ValueError("The evaluation snapshot must preserve original text and labels")
         if result["pairs"] != reference["evaluated_pairs"]:
             raise ValueError("Evaluation corpus size differs from its metadata")
     if hashes != reference["sha256"]:

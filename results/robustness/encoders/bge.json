@@ -1,0 +1,45 @@
+{
+  "encoder": {
+    "name": "BGE-small",
+    "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+    "files": {
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "onnx/model_quantized.onnx": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4"
+    },
+    "prefix": "",
+    "dimensions": 384,
+    "pad_id": 0,
+    "pad_token": "[PAD]",
+    "output": "last_hidden_state",
+    "batch": 32,
+    "pooling": "CLS"
+  },
+  "max_tokens": 128,
+  "data_content_sha256": "8b996de6c726825d56edcffb2cca14d6ff7548c7bb3fd995450eab91fc10de04",
+  "cache_signature": "c7fa4b8d00be9f2bffd6",
+  "token_statistics": {
+    "seen_train": {
+      "rows": 10003,
+      "maximum_tokens": 111,
+      "rows_over_token_limit": 0
+    },
+    "held_test": {
+      "rows": 3080,
+      "maximum_tokens": 92,
+      "rows_over_token_limit": 0
+    },
+    "cleaned_test": {
+      "rows": 3080,
+      "maximum_tokens": 91,
+      "rows_over_token_limit": 0
+    },
+    "cleaned_original": {
+      "rows": 32,
+      "maximum_tokens": 80,
+      "rows_over_token_limit": 0
+    }
+  },
+  "l2_normalized": true,
+  "precision": "int8 ONNX",
+  "threads": 4
+}

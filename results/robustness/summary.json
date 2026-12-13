@@ -1,0 +1,6422 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "test_rows": 3080,
+  "summaries": [
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8661931818181818,
+        "sd": 0.022376996947986276,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.019032005260366042,
+        "sd": 0.004163004284330177,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008683923256920564,
+        "sd": 0.0007247656520749804,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9054383116883117,
+        "sd": 0.014952951699348405,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.02316819023337109,
+        "sd": 0.0036128139801995876,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008193800621457832,
+        "sd": 0.0002744070405724766,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9453733766233766,
+        "sd": 0.01039649296615111,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0423667368460855,
+        "sd": 0.005961204468830966,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008683923256920564,
+        "sd": 0.0007247656520749804,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9620535714285714,
+        "sd": 0.007680157378765114,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04274923173608072,
+        "sd": 0.0041846947231812094,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008193800621457832,
+        "sd": 0.0002744070405724766,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8256087662337662,
+        "sd": 0.03505137746388852,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.015954377033729848,
+        "sd": 0.0036202837434337405,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009441402498863511,
+        "sd": 0.0007159446575477245,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8843344155844156,
+        "sd": 0.02111976711622634,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.022945493187776805,
+        "sd": 0.004565149861098219,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009246118362422739,
+        "sd": 0.0003158375198887324,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9334415584415584,
+        "sd": 0.011811349938699067,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04240050867301964,
+        "sd": 0.004923563128362254,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009441402498863511,
+        "sd": 0.0007159446575477245,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9610795454545454,
+        "sd": 0.0078104253262904,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04815443705621414,
+        "sd": 0.0043727533410288285,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009246118362422739,
+        "sd": 0.0003158375198887324,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7857142857142857,
+        "sd": 0.048291410550821326,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.018381613022315335,
+        "sd": 0.0052926489326154715,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014665288521679727,
+        "sd": 0.0010988910690078312,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8630681818181818,
+        "sd": 0.03163579832458112,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01970974283996724,
+        "sd": 0.004468495982580695,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013113041383897897,
+        "sd": 0.0008547786394165974,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.915137987012987,
+        "sd": 0.015918967722783867,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.037681764785877515,
+        "sd": 0.004621729093175473,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014665288521679727,
+        "sd": 0.0010988910690078312,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9457386363636364,
+        "sd": 0.010261908691492572,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.039319616896941634,
+        "sd": 0.003859060175272325,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013113041383897897,
+        "sd": 0.0008547786394165974,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8416396103896104,
+        "sd": 0.03681461913374562,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.018084212566040835,
+        "sd": 0.004466762187549734,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009115830763729255,
+        "sd": 0.0007543008012429737,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.883887987012987,
+        "sd": 0.018457146639647204,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.022204955422719472,
+        "sd": 0.0035819024091388596,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009013525427706101,
+        "sd": 0.000335179281209113,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.937987012987013,
+        "sd": 0.016011464942776544,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04399868875172784,
+        "sd": 0.00725932531020772,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009115830763729255,
+        "sd": 0.0007543008012429737,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9527191558441559,
+        "sd": 0.011303095423246912,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.043578603244129765,
+        "sd": 0.004453135211880808,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009013525427706101,
+        "sd": 0.000335179281209113,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8416396103896104,
+        "sd": 0.03443209863875095,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01810255176900146,
+        "sd": 0.004364854688638974,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009131853444843125,
+        "sd": 0.000775067905465002,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8854707792207792,
+        "sd": 0.019635860235912732,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.02265765787461948,
+        "sd": 0.003959981926032707,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009038120114184542,
+        "sd": 0.0003405077716943786,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9262987012987013,
+        "sd": 0.004070020587844213,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9371753246753247,
+        "sd": 0.014357216909022462,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04352767982525357,
+        "sd": 0.007246226088624464,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009131853444843125,
+        "sd": 0.000775067905465002,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9316152597402597,
+        "sd": 0.0023980645954230348,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9543019480519481,
+        "sd": 0.011767601091063628,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.044218839881916064,
+        "sd": 0.0053323315165299985,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009038120114184542,
+        "sd": 0.0003405077716943786,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8077516233766233,
+        "sd": 0.03919051064963198,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.017038959352593124,
+        "sd": 0.007351570661138406,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01185267135631574,
+        "sd": 0.001109162488209833,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8954139610389611,
+        "sd": 0.020908858636744417,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.02057041420078988,
+        "sd": 0.004889996194471664,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007919673966718067,
+        "sd": 0.00023672424395741192,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7363636363636363,
+        "sd": 0.04352379685259092,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01798808706501293,
+        "sd": 0.007495965825860928,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.017349366724697238,
+        "sd": 0.0017749036902458821,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9203327922077922,
+        "sd": 0.01934860834886343,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.047783470852957866,
+        "sd": 0.009046826458693855,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01185267135631574,
+        "sd": 0.001109162488209833,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9627435064935065,
+        "sd": 0.010124978006177059,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04223433936944382,
+        "sd": 0.0052799406444979345,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007919673966718067,
+        "sd": 0.00023672424395741192,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8830357142857143,
+        "sd": 0.02728970118491799,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0527430413126249,
+        "sd": 0.014195881213015906,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.017349366724697238,
+        "sd": 0.0017749036902458821,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.6929788961038961,
+        "sd": 0.04109234564563031,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01003365367025762,
+        "sd": 0.004410049352342544,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014921539230658065,
+        "sd": 0.0015989968115732137,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8641233766233766,
+        "sd": 0.019116890679195083,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01838883032384022,
+        "sd": 0.0037522388888587242,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00905858947881487,
+        "sd": 0.0002594040743588782,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.6051542207792208,
+        "sd": 0.043738628862229414,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.010702345047260137,
+        "sd": 0.004267336242385872,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.021365165725696886,
+        "sd": 0.0026491727843713153,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8810470779220779,
+        "sd": 0.029994366093076454,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04673606714703727,
+        "sd": 0.010192728279233587,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014921539230658065,
+        "sd": 0.0015989968115732137,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9577516233766235,
+        "sd": 0.011565836240188069,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04444387584237465,
+        "sd": 0.004969297558803213,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00905858947881487,
+        "sd": 0.0002594040743588782,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8310876623376623,
+        "sd": 0.03519557109162602,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.050026733301610976,
+        "sd": 0.012524988554647115,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.021365165725696886,
+        "sd": 0.0026491727843713153,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7852678571428572,
+        "sd": 0.05462158347460867,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.021270628394097914,
+        "sd": 0.008459037238463715,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.017162393927276004,
+        "sd": 0.0011541440166344878,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8698457792207792,
+        "sd": 0.036164907830566466,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.021480053889732818,
+        "sd": 0.0060425598140830565,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012958927520176345,
+        "sd": 0.0007400576176405922,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7038961038961039,
+        "sd": 0.0650775338770004,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.020879518282503833,
+        "sd": 0.0091361693322457,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.02322552233546536,
+        "sd": 0.0016930161427693821,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.912702922077922,
+        "sd": 0.02757771725070531,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.047401030137915426,
+        "sd": 0.010777737408695814,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.017162393927276004,
+        "sd": 0.0011541440166344878,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9531655844155844,
+        "sd": 0.017089460819701495,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04038763092632148,
+        "sd": 0.006869202351754724,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012958927520176345,
+        "sd": 0.0007400576176405922,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8684253246753246,
+        "sd": 0.03802594218572832,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05582015741376378,
+        "sd": 0.014472476286809213,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.02322552233546536,
+        "sd": 0.0016930161427693821,
+        "n": 8
+      },
+      "seeds_above_target": 5
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7408685064935066,
+        "sd": 0.038297314015167325,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.012729312612250092,
+        "sd": 0.005331896177220654,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013989753615373796,
+        "sd": 0.001709900091586833,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8696022727272728,
+        "sd": 0.019222109137037174,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01836404632067213,
+        "sd": 0.0039595918839863235,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008713781653515081,
+        "sd": 0.0002076477574304542,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.6687094155844155,
+        "sd": 0.042088792394136626,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.014999112694839252,
+        "sd": 0.006371378465924525,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.020381442565573116,
+        "sd": 0.0028690095327232345,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.897362012987013,
+        "sd": 0.023395579242393754,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04858577576178719,
+        "sd": 0.007990085553823667,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013989753615373796,
+        "sd": 0.001709900091586833,
+        "n": 8
+      },
+      "seeds_above_target": 5
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.952150974025974,
+        "sd": 0.01022147330932568,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04105246068294307,
+        "sd": 0.004308683961528697,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008713781653515081,
+        "sd": 0.0002076477574304542,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8637581168831169,
+        "sd": 0.03128406030010434,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05620443048428751,
+        "sd": 0.012054864637146306,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.020381442565573116,
+        "sd": 0.0028690095327232345,
+        "n": 8
+      },
+      "seeds_above_target": 6
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7216314935064935,
+        "sd": 0.03830026302862144,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.010730008059523158,
+        "sd": 0.004569102337081404,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014078831894879601,
+        "sd": 0.0016889969874100488,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8648944805194805,
+        "sd": 0.019905262497595586,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01762312317202221,
+        "sd": 0.00356648769306754,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008759974633812463,
+        "sd": 0.00021336722036318541,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.6448457792207792,
+        "sd": 0.042984657905376804,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.012316506654219031,
+        "sd": 0.004532701339451384,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.020447415417056948,
+        "sd": 0.002863874697470994,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8993912337662338,
+        "sd": 0.026873030505898437,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04961071562959274,
+        "sd": 0.010185156978823325,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014078831894879601,
+        "sd": 0.0016889969874100488,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9574675324675325,
+        "sd": 0.013631945569299246,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.043473780853420546,
+        "sd": 0.004850640008895542,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008759974633812463,
+        "sd": 0.00021336722036318541,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "bge",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8820616883116883,
+        "sd": 0.009087181186352383,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8627840909090909,
+        "sd": 0.03248466037086062,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05593501560104181,
+        "sd": 0.012880209026870234,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.020447415417056948,
+        "sd": 0.002863874697470994,
+        "n": 8
+      },
+      "seeds_above_target": 6
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8542207792207792,
+        "sd": 0.02747681830082558,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01877073247235511,
+        "sd": 0.004997810476283789,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010045350555051482,
+        "sd": 0.0004752232554847264,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8952922077922079,
+        "sd": 0.020745130895481474,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.020573889447472134,
+        "sd": 0.004894021763103748,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00791940348735072,
+        "sd": 0.00023550900867279123,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9402191558441558,
+        "sd": 0.014068424110314944,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.044448841777798856,
+        "sd": 0.007849778017665173,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010045350555051482,
+        "sd": 0.0004752232554847264,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9627029220779221,
+        "sd": 0.010070824627910011,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04223660954259552,
+        "sd": 0.005284659080738528,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00791940348735072,
+        "sd": 0.00023550900867279123,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7724025974025974,
+        "sd": 0.032563402058190305,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.013751943945591608,
+        "sd": 0.0034010519396569143,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012687825517310406,
+        "sd": 0.0005538474909879699,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8644074675324676,
+        "sd": 0.01900148295159948,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01838312629150992,
+        "sd": 0.003753401019837735,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009056281511731495,
+        "sd": 0.00026015114062511303,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9173295454545455,
+        "sd": 0.019646737913766803,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.043848369002949784,
+        "sd": 0.007702361469107526,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012687825517310406,
+        "sd": 0.0005538474909879699,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9576704545454545,
+        "sd": 0.011495966189640232,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04449080338699168,
+        "sd": 0.004931932648762446,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009056281511731495,
+        "sd": 0.00026015114062511303,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8329951298701299,
+        "sd": 0.042133493010719406,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.020819818914634636,
+        "sd": 0.0063547799467587795,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013874686456214402,
+        "sd": 0.00036458972213858874,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8700081168831169,
+        "sd": 0.03615720356659794,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.021476051770210634,
+        "sd": 0.006040520575322088,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012956307999622118,
+        "sd": 0.0007415424334803721,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9328327922077922,
+        "sd": 0.020979322280570624,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04476666390961976,
+        "sd": 0.00920607721769926,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013874686456214402,
+        "sd": 0.00036458972213858874,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9532061688311688,
+        "sd": 0.017097995268010303,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.040471228004402754,
+        "sd": 0.006845980176674957,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012956307999622118,
+        "sd": 0.0007415424334803721,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8027191558441559,
+        "sd": 0.02916400250923017,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.014932294057320017,
+        "sd": 0.002919167831770715,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011898166180837685,
+        "sd": 0.0006796460792663055,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8697646103896104,
+        "sd": 0.019103839269075933,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01836097500916245,
+        "sd": 0.003961263542716853,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008714551178546099,
+        "sd": 0.0002076448022718676,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9245535714285714,
+        "sd": 0.01830064659730836,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04552042033552136,
+        "sd": 0.008683355834742,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011898166180837685,
+        "sd": 0.0006796460792663055,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9518668831168832,
+        "sd": 0.0102153020617269,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04110713960651082,
+        "sd": 0.0043382107464145355,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008714551178546099,
+        "sd": 0.0002076448022718676,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7892045454545454,
+        "sd": 0.0306198513347428,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.013894194902855471,
+        "sd": 0.003035905886248881,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012007333073411305,
+        "sd": 0.0006448328296216679,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8650974025974025,
+        "sd": 0.019817736835957823,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.017619216203154417,
+        "sd": 0.0035675038526558666,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008760309563126543,
+        "sd": 0.00021306921661227592,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9181818181818182,
+        "sd": 0.0032513881573880974,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9252029220779221,
+        "sd": 0.01990412765335707,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.045564443216603794,
+        "sd": 0.008532133551207806,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012007333073411305,
+        "sd": 0.0006448328296216679,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9349837662337662,
+        "sd": 0.0018590523027672407,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9571834415584416,
+        "sd": 0.013624694074720991,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.043486832068660025,
+        "sd": 0.004853248460247086,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008760309563126543,
+        "sd": 0.00021306921661227592,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8152191558441558,
+        "sd": 0.026473876315104183,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.016970830468358775,
+        "sd": 0.004860951647751626,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01185267135631574,
+        "sd": 0.001109162488209833,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8974837662337662,
+        "sd": 0.014327555104236049,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.020980246275967337,
+        "sd": 0.003442646777871078,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007919673966718067,
+        "sd": 0.00023672424395741192,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.904586038961039,
+        "sd": 0.020746900232043536,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.041393931409175924,
+        "sd": 0.006102113484395921,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01185267135631574,
+        "sd": 0.001109162488209833,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9538961038961039,
+        "sd": 0.011798593319858,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03790403665156458,
+        "sd": 0.004442889994387537,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007919673966718067,
+        "sd": 0.00023672424395741192,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7346590909090909,
+        "sd": 0.0552841550071827,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01415208726598623,
+        "sd": 0.005566459972405064,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014921539230658065,
+        "sd": 0.0015989968115732137,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8839691558441558,
+        "sd": 0.025617296085518153,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.021922158435937884,
+        "sd": 0.0047653078367872114,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00905858947881487,
+        "sd": 0.0002594040743588782,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8723214285714286,
+        "sd": 0.029321486940718358,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04282829690882509,
+        "sd": 0.007005074361558764,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014921539230658065,
+        "sd": 0.0015989968115732137,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9520698051948052,
+        "sd": 0.011862159886310647,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.042207789540101695,
+        "sd": 0.0034603837080307916,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00905858947881487,
+        "sd": 0.0002594040743588782,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7830762987012987,
+        "sd": 0.032040530465135726,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.02016728456686912,
+        "sd": 0.004723754269948597,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.017162393927276004,
+        "sd": 0.0011541440166344878,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8674918831168831,
+        "sd": 0.02267382895978028,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.019955643644237207,
+        "sd": 0.0030618857032480087,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012958927520176345,
+        "sd": 0.0007400576176405922,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8854301948051948,
+        "sd": 0.017704642718230964,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03869320521800357,
+        "sd": 0.005153077062010522,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.017162393927276004,
+        "sd": 0.0011541440166344878,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9354707792207793,
+        "sd": 0.013237098140206467,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03405646677342792,
+        "sd": 0.0037566474219034667,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012958927520176345,
+        "sd": 0.0007400576176405922,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7458198051948052,
+        "sd": 0.03643373738500525,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.012981831354093084,
+        "sd": 0.0044111762430682645,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013989753615373796,
+        "sd": 0.001709900091586833,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8722402597402598,
+        "sd": 0.017344210196842052,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.018702195398492397,
+        "sd": 0.0032870776703070636,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008713781653515081,
+        "sd": 0.0002076477574304542,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8716720779220779,
+        "sd": 0.032876253911049036,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04030422830418094,
+        "sd": 0.006241484929407145,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013989753615373796,
+        "sd": 0.001709900091586833,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9382711038961039,
+        "sd": 0.015558727185703808,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03614457707798019,
+        "sd": 0.004267418062934275,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008713781653515081,
+        "sd": 0.0002076477574304542,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7469155844155844,
+        "sd": 0.038430603789380104,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.013651753513167674,
+        "sd": 0.004565545426110603,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014078831894879601,
+        "sd": 0.0016889969874100488,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8765827922077922,
+        "sd": 0.01922015046544683,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.019564266470637564,
+        "sd": 0.003792985798550548,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008759974633812463,
+        "sd": 0.00021336722036318541,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.903125,
+        "sd": 0.007536659755607107,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8762987012987014,
+        "sd": 0.03496774133749159,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.042259192643109386,
+        "sd": 0.00746939428794272,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.014078831894879601,
+        "sd": 0.0016889969874100488,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "bge",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9351461038961039,
+        "sd": 0.0018180989909572873,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9432224025974026,
+        "sd": 0.017689325716250277,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0382993925007639,
+        "sd": 0.005095621616185939,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008759974633812463,
+        "sd": 0.00021336722036318541,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9366477272727273,
+        "sd": 0.015927952073436585,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.036572833604654686,
+        "sd": 0.006052985757984519,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009079691165179265,
+        "sd": 0.000457237585184766,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9582386363636364,
+        "sd": 0.010669831740717658,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0361689567002336,
+        "sd": 0.0045795448064824195,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007116199700745954,
+        "sd": 0.00026070883594993217,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9974025974025974,
+        "sd": 0.002188335085730151,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06563078493592776,
+        "sd": 0.0027370785287672934,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009079691165179265,
+        "sd": 0.000457237585184766,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9986607142857142,
+        "sd": 0.0014356954683934476,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05591740326887371,
+        "sd": 0.0017711258074547996,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007116199700745954,
+        "sd": 0.00026070883594993217,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9337662337662338,
+        "sd": 0.012831865484006189,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03732747400666646,
+        "sd": 0.004473414388619961,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009649663977893748,
+        "sd": 0.00045728376451752015,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9590909090909091,
+        "sd": 0.008402220314823199,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03768053502874287,
+        "sd": 0.003146220032618443,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.0073351297064212385,
+        "sd": 0.0002549646359897684,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9969155844155845,
+        "sd": 0.002765872266396202,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06537566456423927,
+        "sd": 0.003096210774102585,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009649663977893748,
+        "sd": 0.00045728376451752015,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9986201298701298,
+        "sd": 0.0016803544464505428,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05600150194063525,
+        "sd": 0.0013775497001260468,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.0073351297064212385,
+        "sd": 0.0002549646359897684,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9255681818181818,
+        "sd": 0.01972767608636156,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03362813254761962,
+        "sd": 0.005055560064516207,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019072883405170344,
+        "sd": 0.0007775328859212405,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9422077922077922,
+        "sd": 0.019127915869380768,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03317547961212557,
+        "sd": 0.004428071889070984,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018889314021342453,
+        "sd": 0.0011655233792779965,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9980113636363637,
+        "sd": 0.0036914293279294583,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06578280320033883,
+        "sd": 0.004771771234638902,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019072883405170344,
+        "sd": 0.0007775328859212405,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9986201298701298,
+        "sd": 0.0026075289617222223,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05595683219323429,
+        "sd": 0.002535889077281968,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018889314021342453,
+        "sd": 0.0011655233792779965,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9362012987012986,
+        "sd": 0.01412670828423703,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.038645496404449926,
+        "sd": 0.00534296547989275,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009556193474007865,
+        "sd": 0.0005302892999694852,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9573457792207792,
+        "sd": 0.009998038353003414,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.037012594550157846,
+        "sd": 0.004349301893867332,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007311858278144081,
+        "sd": 0.0002459659679524721,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9981331168831169,
+        "sd": 0.002313769362010563,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06647552562162642,
+        "sd": 0.0031240227212654182,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.009556193474007865,
+        "sd": 0.0005302892999694852,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9984983766233766,
+        "sd": 0.0019858538520670316,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05621060960898799,
+        "sd": 0.001759045854964714,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007311858278144081,
+        "sd": 0.0002459659679524721,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9349431818181818,
+        "sd": 0.01316773320540921,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.037711062019141484,
+        "sd": 0.004582063039574991,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00957690681750753,
+        "sd": 0.0004963169653053085,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9574269480519481,
+        "sd": 0.009101566606122548,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.037100814462726964,
+        "sd": 0.00401107659255353,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.0073100993849028245,
+        "sd": 0.00026752339608332345,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9325487012987013,
+        "sd": 0.0024650290005189604,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9967532467532467,
+        "sd": 0.0025741070362730284,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06538793791130375,
+        "sd": 0.0029037386716394002,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.00957690681750753,
+        "sd": 0.0004963169653053085,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "augmentation",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9428977272727272,
+        "sd": 0.0012078308589981313,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9982548701298701,
+        "sd": 0.0017946521136278162,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05581826698179343,
+        "sd": 0.0014659454723524904,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.0073100993849028245,
+        "sd": 0.00026752339608332345,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9341314935064935,
+        "sd": 0.02971770696398144,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04591833016989216,
+        "sd": 0.011580506833543223,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012803723611979286,
+        "sd": 0.0025559976624634217,
+        "n": 8
+      },
+      "seeds_above_target": 5
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9656655844155844,
+        "sd": 0.016357368045816834,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03920330930496127,
+        "sd": 0.006483159983287012,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008515935557149435,
+        "sd": 0.002863761991112051,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9357142857142857,
+        "sd": 0.029659660208823425,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04789879496105629,
+        "sd": 0.012504005740879827,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013581297414180694,
+        "sd": 0.004036061796445185,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9957386363636364,
+        "sd": 0.0026287389628498205,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07531165586114397,
+        "sd": 0.004815196492463954,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012803723611979286,
+        "sd": 0.0025559976624634217,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9986607142857143,
+        "sd": 0.0012921623415245488,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05514596392442768,
+        "sd": 0.0014932064721255652,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008515935557149435,
+        "sd": 0.002863761991112051,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.995211038961039,
+        "sd": 0.002860882608996755,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07560002622091974,
+        "sd": 0.003464403923884412,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.013581297414180694,
+        "sd": 0.004036061796445185,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9265827922077922,
+        "sd": 0.03432244788069813,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04390365883567805,
+        "sd": 0.013413912538034372,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012334647050359067,
+        "sd": 0.0006184984357462922,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.965827922077922,
+        "sd": 0.018505069437120717,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0396324493078791,
+        "sd": 0.007248755043184239,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007403191965541566,
+        "sd": 0.000347146336009689,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9302759740259741,
+        "sd": 0.035394397218434244,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04679553810202685,
+        "sd": 0.014116734237025568,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012472774524941166,
+        "sd": 0.0006583516371411538,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9942370129870131,
+        "sd": 0.005011101330480775,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07459925374728996,
+        "sd": 0.005441510460634382,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012334647050359067,
+        "sd": 0.0006184984357462922,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9984172077922078,
+        "sd": 0.001686504491600289,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05483342293334189,
+        "sd": 0.0016984999637772002,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007403191965541566,
+        "sd": 0.000347146336009689,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9931006493506493,
+        "sd": 0.0054900722608532855,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07452576140112921,
+        "sd": 0.004185697077383605,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012472774524941166,
+        "sd": 0.0006583516371411538,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9313311688311688,
+        "sd": 0.025597338118783324,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.038561688417750394,
+        "sd": 0.0076041248423692025,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019705509178973887,
+        "sd": 0.0008911319592696338,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9543425324675324,
+        "sd": 0.024643530867028727,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03676700957463264,
+        "sd": 0.006533155317157253,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018791613205312876,
+        "sd": 0.0012699419303566068,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9304383116883117,
+        "sd": 0.024413185006246972,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.039034585681029604,
+        "sd": 0.008040063890315783,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01997886508082003,
+        "sd": 0.0005232517371058495,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07824675324675325,
+        "sd": 0.0034360406637202485,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019705509178973887,
+        "sd": 0.0008911319592696338,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05592532467532467,
+        "sd": 0.0014072236972428637,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018791613205312876,
+        "sd": 0.0012699419303566068,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07897727272727273,
+        "sd": 0.003108125839280394,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01997886508082003,
+        "sd": 0.0005232517371058495,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9398944805194805,
+        "sd": 0.035436785590064086,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04978320689870284,
+        "sd": 0.016241960258453113,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012074571934307275,
+        "sd": 0.0006841915470781916,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9679383116883117,
+        "sd": 0.01970934713417928,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04102283179502816,
+        "sd": 0.008664176072925515,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007357850695978904,
+        "sd": 0.0002909017003862758,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9415178571428572,
+        "sd": 0.03419937577218328,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05128047443129719,
+        "sd": 0.016009103774780854,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012306973430766924,
+        "sd": 0.0006926427466497713,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9969967532467532,
+        "sd": 0.002876630705628162,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07623206190988034,
+        "sd": 0.005177873193860316,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012074571934307275,
+        "sd": 0.0006841915470781916,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9988636363636364,
+        "sd": 0.0015810816835862115,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.055377951380414736,
+        "sd": 0.001782454474798251,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007357850695978904,
+        "sd": 0.0002909017003862758,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.997564935064935,
+        "sd": 0.0025149242507840172,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07761796704697589,
+        "sd": 0.003965000769777362,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012306973430766924,
+        "sd": 0.0006926427466497713,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.937297077922078,
+        "sd": 0.03432332537987311,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04849627636211643,
+        "sd": 0.01520262132948521,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01212407913861484,
+        "sd": 0.0006448849129208529,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.967288961038961,
+        "sd": 0.01853353003443193,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04019343767277103,
+        "sd": 0.007778723823179044,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007364588729264488,
+        "sd": 0.00031195031867959326,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9386363636363636,
+        "sd": 0.03365947515830331,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.050087957314092116,
+        "sd": 0.014953043399724114,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012319152805452668,
+        "sd": 0.0006778611437264009,
+        "n": 8
+      },
+      "seeds_above_target": 5
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9947646103896104,
+        "sd": 0.004170304373868375,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0749288190359119,
+        "sd": 0.005606921458699388,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01212407913861484,
+        "sd": 0.0006448849129208529,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9984172077922078,
+        "sd": 0.0014356954683934346,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0550373528088695,
+        "sd": 0.0014859825158582186,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007364588729264488,
+        "sd": 0.00031195031867959326,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.9210227272727273,
+        "sd": 0.0031081258392803785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9939123376623377,
+        "sd": 0.00442032240619234,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07508120215357822,
+        "sd": 0.0039326797429201435,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012319152805452668,
+        "sd": 0.0006778611437264009,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9435470779220779,
+        "sd": 0.025859230029660795,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04353423804690185,
+        "sd": 0.009216966861839026,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011617211584352465,
+        "sd": 0.003439268779767766,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9654626623376623,
+        "sd": 0.01650874485974279,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0391676023894318,
+        "sd": 0.006549909216094677,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008517395549199351,
+        "sd": 0.00286390114524878,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9959415584415584,
+        "sd": 0.00275496148514241,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06910397541705943,
+        "sd": 0.004246900362202994,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011617211584352465,
+        "sd": 0.003439268779767766,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9986201298701298,
+        "sd": 0.0012957991692670692,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.055107573299188056,
+        "sd": 0.0015243787800703883,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008517395549199351,
+        "sd": 0.00286390114524878,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9381087662337663,
+        "sd": 0.029254740880509195,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04163100515019037,
+        "sd": 0.011150669131611128,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010446830708482483,
+        "sd": 0.0002779497848199935,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.965625,
+        "sd": 0.01856169346346128,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03959905105756282,
+        "sd": 0.007210984826056095,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007404349349711181,
+        "sd": 0.0003455405252711567,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9951298701298701,
+        "sd": 0.004268673604765673,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06849913527299752,
+        "sd": 0.005097937847424173,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010446830708482483,
+        "sd": 0.0002779497848199935,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9984172077922078,
+        "sd": 0.001686504491600289,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0548334229333419,
+        "sd": 0.001733851349089995,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007404349349711181,
+        "sd": 0.0003455405252711567,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9393262987012987,
+        "sd": 0.02534930388691694,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03789233103158604,
+        "sd": 0.007465036428059843,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019601503260651885,
+        "sd": 0.0007686811378957462,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9541801948051948,
+        "sd": 0.024575913837022456,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03660567126079919,
+        "sd": 0.006442886584629045,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018753197377316025,
+        "sd": 0.0013487919566445594,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07171266233766234,
+        "sd": 0.002937177540216802,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019601503260651885,
+        "sd": 0.0007686811378957462,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05592532467532467,
+        "sd": 0.0014802387195948937,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018753197377316025,
+        "sd": 0.0013487919566445594,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9483766233766233,
+        "sd": 0.030151633909219745,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0469675007613415,
+        "sd": 0.013571405314950111,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01024547903667906,
+        "sd": 0.0002762679682793345,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9676136363636364,
+        "sd": 0.019797019207349904,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.040867805260699656,
+        "sd": 0.008681971407837233,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007359304048127026,
+        "sd": 0.00029042251313800136,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9975243506493506,
+        "sd": 0.002340865024198001,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07029727197199874,
+        "sd": 0.0038633064656844714,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01024547903667906,
+        "sd": 0.0002762679682793345,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9988636363636364,
+        "sd": 0.0015810816835862115,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05537799105225771,
+        "sd": 0.0018256629451331393,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007359304048127026,
+        "sd": 0.00029042251313800136,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9453327922077922,
+        "sd": 0.02897803600954996,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04540441335475708,
+        "sd": 0.01225076184468134,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010288451861898388,
+        "sd": 0.000272652821150628,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9670454545454545,
+        "sd": 0.018629364591098298,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04011857995158982,
+        "sd": 0.007790963063507325,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007366289300465663,
+        "sd": 0.00031088010578794425,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9282873376623376,
+        "sd": 0.002937177540216809,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9952516233766234,
+        "sd": 0.00362764617351725,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06890290484818616,
+        "sd": 0.004924273048969314,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010288451861898388,
+        "sd": 0.000272652821150628,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "strip",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.0014802387195948785,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9983766233766234,
+        "sd": 0.001492901385847031,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.054998825304840626,
+        "sd": 0.001547868646475769,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007366289300465663,
+        "sd": 0.00031088010578794425,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9140422077922078,
+        "sd": 0.013479473383042203,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.038229399432791564,
+        "sd": 0.004826577828956435,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012803723611979286,
+        "sd": 0.0025559976624634217,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.955275974025974,
+        "sd": 0.007027552214906956,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03508004111813862,
+        "sd": 0.002690010657555177,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008515935557149435,
+        "sd": 0.002863761991112051,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9860795454545455,
+        "sd": 0.011646282790070907,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0697928569046896,
+        "sd": 0.00607405815809722,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012803723611979286,
+        "sd": 0.0025559976624634217,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9939529220779221,
+        "sd": 0.006106109958527371,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05228739230649985,
+        "sd": 0.003464258811657211,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.008515935557149435,
+        "sd": 0.002863761991112051,
+        "n": 8
+      },
+      "seeds_above_target": 7
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.908400974025974,
+        "sd": 0.015580006236923582,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03702039706784561,
+        "sd": 0.004741904333963211,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012334647050359067,
+        "sd": 0.0006184984357462922,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.956939935064935,
+        "sd": 0.009329524006692735,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03636402703572097,
+        "sd": 0.0031614103183248755,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007403191965541566,
+        "sd": 0.000347146336009689,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.985551948051948,
+        "sd": 0.012963801149000517,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06952344300193367,
+        "sd": 0.006637091719793609,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012334647050359067,
+        "sd": 0.0006184984357462922,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9947646103896104,
+        "sd": 0.005114280520137462,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.0526577730826622,
+        "sd": 0.0030356934743710298,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007403191965541566,
+        "sd": 0.000347146336009689,
+        "n": 8
+      },
+      "seeds_above_target": 7
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9217938311688312,
+        "sd": 0.023303351915870428,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03524389224753962,
+        "sd": 0.007047363253579638,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019705509178973887,
+        "sd": 0.0008911319592696338,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9450892857142857,
+        "sd": 0.0201884639329101,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03356236578963639,
+        "sd": 0.005644229902160873,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018791613205312876,
+        "sd": 0.0012699419303566068,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9882305194805194,
+        "sd": 0.011579255716671774,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06854027977302793,
+        "sd": 0.008767175143772761,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.019705509178973887,
+        "sd": 0.0008911319592696338,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9947646103896104,
+        "sd": 0.005178655032156165,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05200261032108577,
+        "sd": 0.0035368141462256896,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.018791613205312876,
+        "sd": 0.0012699419303566068,
+        "n": 8
+      },
+      "seeds_above_target": 5
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.914163961038961,
+        "sd": 0.01400566442989014,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03825096225271287,
+        "sd": 0.005510152598320707,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012074571934307275,
+        "sd": 0.0006841915470781916,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9540584415584416,
+        "sd": 0.007932032433122503,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03499285107137402,
+        "sd": 0.0025041575604886203,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007357850695978904,
+        "sd": 0.0002909017003862758,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9853084415584416,
+        "sd": 0.012753879179026147,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06986075140040002,
+        "sd": 0.007844423807720663,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.012074571934307275,
+        "sd": 0.0006841915470781916,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9922483766233766,
+        "sd": 0.007615176511905149,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.051712047974375105,
+        "sd": 0.004416580591856257,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007357850695978904,
+        "sd": 0.0002909017003862758,
+        "n": 8
+      },
+      "seeds_above_target": 5
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9133928571428571,
+        "sd": 0.013673584241404822,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.038204846418993375,
+        "sd": 0.004699005139499591,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01212407913861484,
+        "sd": 0.0006448849129208529,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9548701298701299,
+        "sd": 0.0066583890333678526,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03505401765075065,
+        "sd": 0.0022197901114898565,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007364588729264488,
+        "sd": 0.00031195031867959326,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "held_out",
+      "accuracy": {
+        "mean": 0.9217532467532468,
+        "sd": 0.0034360406637202576,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9849431818181819,
+        "sd": 0.011448710829788676,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06912988381933079,
+        "sd": 0.0061538752343096035,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01212407913861484,
+        "sd": 0.0006448849129208529,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "embeddinggemma",
+      "strategy": "wrapped_cal",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9440746753246754,
+        "sd": 0.001407223697242857,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.993547077922078,
+        "sd": 0.00547548079493186,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.052025992837257416,
+        "sd": 0.0032030043104536656,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.007364588729264488,
+        "sd": 0.00031195031867959326,
+        "n": 8
+      },
+      "seeds_above_target": 6
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9193181818181818,
+        "sd": 0.016781124782120165,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03740767033911448,
+        "sd": 0.008232774575247761,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01030471724162959,
+        "sd": 0.000941513668087603,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8718344155844155,
+        "sd": 0.02630972191726481,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.043733750206886024,
+        "sd": 0.011454785024106266,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.015928035422788565,
+        "sd": 0.001960745267938049,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9818181818181818,
+        "sd": 0.01387176444198164,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06465009053010388,
+        "sd": 0.00785675995559581,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01030471724162959,
+        "sd": 0.000941513668087603,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9691152597402597,
+        "sd": 0.0225198843538654,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.08293307796868196,
+        "sd": 0.013437149067522695,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.015928035422788565,
+        "sd": 0.001960745267938049,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9107548701298701,
+        "sd": 0.020464068151741805,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03442581914549994,
+        "sd": 0.008687561557200182,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010381088353614424,
+        "sd": 0.0008239496432865615,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8380681818181818,
+        "sd": 0.04090089958336701,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03614541899317584,
+        "sd": 0.01493746135519426,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.016313577040158254,
+        "sd": 0.001634623367136761,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9785714285714285,
+        "sd": 0.016305038349986662,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06313069992782468,
+        "sd": 0.009024607889491503,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010381088353614424,
+        "sd": 0.0008239496432865615,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9519480519480519,
+        "sd": 0.02917023044833273,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.07685816916287308,
+        "sd": 0.015992854148008415,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.016313577040158254,
+        "sd": 0.001634623367136761,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8880275974025974,
+        "sd": 0.021631020324669025,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03469489924307788,
+        "sd": 0.004133949987966517,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.028948852687524965,
+        "sd": 0.0009062736851711787,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8417613636363637,
+        "sd": 0.027894524902797733,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.038351916945622046,
+        "sd": 0.004434526000890742,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.03322288108773192,
+        "sd": 0.0013266783990607321,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.975,
+        "sd": 0.015647098737891673,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06239295837655024,
+        "sd": 0.009678082361581552,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.028948852687524965,
+        "sd": 0.0009062736851711787,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9637175324675324,
+        "sd": 0.022654767728477476,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.08027347723805432,
+        "sd": 0.014951398088076861,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.03322288108773192,
+        "sd": 0.0013266783990607321,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9150162337662338,
+        "sd": 0.017758413187742378,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03566360425253429,
+        "sd": 0.00872750316531598,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010365065717678198,
+        "sd": 0.0009828126463922878,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8655844155844156,
+        "sd": 0.027536492862181596,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04327733874359095,
+        "sd": 0.011514535415523103,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01616239040234386,
+        "sd": 0.0018955673776522796,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9834821428571429,
+        "sd": 0.014064141770079234,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06627920046655385,
+        "sd": 0.007420009363134877,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010365065717678198,
+        "sd": 0.0009828126463922878,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9702922077922078,
+        "sd": 0.022984890314244985,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.08469964705506963,
+        "sd": 0.012827229877297577,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01616239040234386,
+        "sd": 0.0018955673776522796,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9134740259740259,
+        "sd": 0.017991148396369706,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03528205810505787,
+        "sd": 0.008576393769669292,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01032276225310738,
+        "sd": 0.0009278100615117719,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8605113636363636,
+        "sd": 0.028336409810189728,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04191000823742383,
+        "sd": 0.012128043948499069,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01610646517544633,
+        "sd": 0.0018358369563195056,
+        "n": 8
+      },
+      "seeds_above_target": 2
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9248782467532468,
+        "sd": 0.004084563429576711,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9824269480519481,
+        "sd": 0.01459691968232426,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.06519066753559302,
+        "sd": 0.007332574380474225,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01032276225310738,
+        "sd": 0.0009278100615117719,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "jina-v5",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.8989853896103897,
+        "sd": 0.00803471864673928,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9663555194805195,
+        "sd": 0.023777064897625457,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.08239403824254261,
+        "sd": 0.012523850339416364,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01610646517544633,
+        "sd": 0.0018358369563195056,
+        "n": 8
+      },
+      "seeds_above_target": 8
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8395292207792208,
+        "sd": 0.04766799607992643,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.02002376169514423,
+        "sd": 0.0060398377615305514,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01056148604779827,
+        "sd": 0.0012265147635603744,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7288149350649351,
+        "sd": 0.06567476417944185,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.01632080529032621,
+        "sd": 0.0060627304754632474,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.015424838709554552,
+        "sd": 0.001509920695275642,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9325892857142857,
+        "sd": 0.01995475442234488,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04253625614657547,
+        "sd": 0.006269289680136718,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01056148604779827,
+        "sd": 0.0012265147635603744,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "learned_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8798701298701299,
+        "sd": 0.02754196111746559,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.048644390160602055,
+        "sd": 0.008955270130626547,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.015424838709554552,
+        "sd": 0.001509920695275642,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8243506493506494,
+        "sd": 0.041677849096584715,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.018881153014687523,
+        "sd": 0.005425415249021009,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011410097704344,
+        "sd": 0.0009136926700211492,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.6338474025974026,
+        "sd": 0.06427183326832184,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.010540369690564527,
+        "sd": 0.004910863001097439,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.016882779197855247,
+        "sd": 0.001457974134135451,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9274350649350649,
+        "sd": 0.017145984141633368,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04341176879859975,
+        "sd": 0.005835096305410038,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011410097704344,
+        "sd": 0.0009136926700211492,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "max_prob",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8282467532467532,
+        "sd": 0.03753737826653943,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.037805934603614616,
+        "sd": 0.012289072945022473,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.016882779197855247,
+        "sd": 0.001457974134135451,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.6392045454545454,
+        "sd": 0.07852747777945265,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.014623151353835797,
+        "sd": 0.005095684366782209,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01774826194463932,
+        "sd": 0.0017594639439045838,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.5964285714285714,
+        "sd": 0.08145903594310745,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.020469629846125624,
+        "sd": 0.006497832355183604,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.026443634270795092,
+        "sd": 0.0017850938801436595,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8522727272727273,
+        "sd": 0.04023504539169173,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.03704188804026503,
+        "sd": 0.005207432032010859,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.01774826194463932,
+        "sd": 0.0017594639439045838,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "neighbors",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8227272727272728,
+        "sd": 0.045650584412107474,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.05053437766114914,
+        "sd": 0.0052701658502462435,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.026443634270795092,
+        "sd": 0.0017850938801436595,
+        "n": 8
+      },
+      "seeds_above_target": 4
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8331574675324676,
+        "sd": 0.05130470054279336,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.020289447834520545,
+        "sd": 0.006224130535603561,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010939035367336895,
+        "sd": 0.0009376435735474248,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.7057224025974026,
+        "sd": 0.08419729473971331,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.015535890187706562,
+        "sd": 0.0069006369846133855,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.015830618680681426,
+        "sd": 0.0015881996756906484,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.9303165584415585,
+        "sd": 0.015617174810879222,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.042060809293830166,
+        "sd": 0.006709422974695223,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.010939035367336895,
+        "sd": 0.0009376435735474248,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "prob_margin",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8783685064935065,
+        "sd": 0.022915295330096386,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.049801813787693945,
+        "sd": 0.010755974635112877,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.015830618680681426,
+        "sd": 0.0015881996756906484,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8322646103896104,
+        "sd": 0.05988073785001932,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.020292581790202827,
+        "sd": 0.006476500944985467,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011002292771788193,
+        "sd": 0.000897466448017586,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "bound",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.6863636363636364,
+        "sd": 0.10408262478072278,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.014152041098622918,
+        "sd": 0.0066239940633374015,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.0159448216365075,
+        "sd": 0.0015046802673156015,
+        "n": 8
+      },
+      "seeds_above_target": 0
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "original",
+      "accuracy": {
+        "mean": 0.9261363636363636,
+        "sd": 0.003569319667452856,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.931939935064935,
+        "sd": 0.017821213221230973,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04340035425785959,
+        "sd": 0.006926986575506421,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.011002292771788193,
+        "sd": 0.000897466448017586,
+        "n": 8
+      },
+      "seeds_above_target": 1
+    },
+    {
+      "model": "qwen3",
+      "strategy": "source",
+      "policy": "score_only_gate",
+      "method": "empirical",
+      "variant": "six_wrappers",
+      "accuracy": {
+        "mean": 0.897077922077922,
+        "sd": 0.008272169502637443,
+        "n": 8
+      },
+      "coverage": {
+        "mean": 0.8631493506493506,
+        "sd": 0.03162353853204161,
+        "n": 8
+      },
+      "risk": {
+        "mean": 0.04457985558666494,
+        "sd": 0.013258654136616548,
+        "n": 8
+      },
+      "aurc": {
+        "mean": 0.0159448216365075,
+        "sd": 0.0015046802673156015,
+        "n": 8
+      },
+      "seeds_above_target": 3
+    }
+  ],
+  "augmentation": {
+    "bge": {
+      "accuracy_delta": {
+        "mean": 0.02317370129870132,
+        "sd": 0.009514922045753008,
+        "n": 8
+      },
+      "higher_accuracy_splits": 8
+    },
+    "embeddinggemma": {
+      "accuracy_delta": {
+        "mean": 0.01079545454545458,
+        "sd": 0.0045578614138016265,
+        "n": 8
+      },
+      "higher_accuracy_splits": 8
+    }
+  },
+  "paired_ablations": {
+    "bge": {
+      "delta_aurc": {
+        "mean": -0.0030980486923597086,
+        "sd": 0.001207709980819863,
+        "n": 8
+      },
+      "delta_coverage": {
+        "mean": 0.02025162337662338,
+        "sd": 0.026708615921569995,
+        "n": 8
+      },
+      "negative_aurc_deltas": 8,
+      "nonzero_deltas": 8,
+      "p_sign": 0.0078125,
+      "p_holm": 0.03125
+    },
+    "embeddinggemma": {
+      "delta_aurc": {
+        "mean": 0.0012621446087280252,
+        "sd": 0.003937734486440793,
+        "n": 8
+      },
+      "delta_coverage": {
+        "mean": 0.0012987012987012991,
+        "sd": 0.002153652461269749,
+        "n": 8
+      },
+      "negative_aurc_deltas": 5,
+      "nonzero_deltas": 8,
+      "p_sign": 0.7265625,
+      "p_holm": 0.7265625
+    },
+    "jina-v5": {
+      "delta_aurc": {
+        "mean": -0.00017842975265776632,
+        "sd": 0.0005912363544870665,
+        "n": 8
+      },
+      "delta_coverage": {
+        "mean": 0.0027597402597402537,
+        "sd": 0.0041251475314210105,
+        "n": 8
+      },
+      "negative_aurc_deltas": 6,
+      "nonzero_deltas": 8,
+      "p_sign": 0.2890625,
+      "p_holm": 0.578125
+    },
+    "qwen3": {
+      "delta_aurc": {
+        "mean": -0.0005199829269529506,
+        "sd": 0.00026979701588400186,
+        "n": 8
+      },
+      "delta_coverage": {
+        "mean": 0.01672077922077922,
+        "sd": 0.016003938989391207,
+        "n": 8
+      },
+      "negative_aurc_deltas": 8,
+      "nonzero_deltas": 8,
+      "p_sign": 0.0078125,
+      "p_holm": 0.03125
+    }
+  },
+  "cost": {
+    "bge": {
+      "lines": {
+        "defer_all": [
+          1.0,
+          0.0
+        ],
+        "source_bound": [
+          0.19224837662337663,
+          0.014001623376623376
+        ],
+        "source_all": [
+          0.0,
+          0.09687500000000002
+        ],
+        "source_empirical": [
+          0.0796672077922078,
+          0.04411525974025974
+        ],
+        "strip_bound": [
+          0.1457792207792208,
+          0.0161525974025974
+        ],
+        "strip_all": [
+          0.0,
+          0.08181818181818182
+        ],
+        "strip_empirical": [
+          0.05978084415584416,
+          0.04188311688311688
+        ],
+        "wrapped_cal_bound": [
+          0.18478084415584417,
+          0.013920454545454545
+        ],
+        "wrapped_cal_all": [
+          0.0,
+          0.09687500000000002
+        ],
+        "wrapped_cal_empirical": [
+          0.09541396103896105,
+          0.037540584415584416
+        ],
+        "augmentation_bound": [
+          0.13380681818181817,
+          0.016558441558441557
+        ],
+        "augmentation_all": [
+          0.0,
+          0.0737012987012987
+        ],
+        "augmentation_empirical": [
+          0.054626623376623384,
+          0.0400974025974026
+        ]
+      },
+      "regimes": [
+        {
+          "from": 1.0,
+          "until": 1.6256038647342999,
+          "policy": "augmentation_all"
+        },
+        {
+          "from": 1.6256038647342999,
+          "until": 3.3637931034482746,
+          "policy": "augmentation_empirical"
+        },
+        {
+          "from": 3.3637931034482746,
+          "until": 19.32307692307694,
+          "policy": "augmentation_bound"
+        },
+        {
+          "from": 19.32307692307694,
+          "until": 58.56268221574344,
+          "policy": "wrapped_cal_bound"
+        },
+        {
+          "from": 58.56268221574344,
+          "until": 100.0,
+          "policy": "defer_all"
+        }
+      ]
+    },
+    "embeddinggemma": {
+      "lines": {
+        "defer_all": [
+          1.0,
+          0.0
+        ],
+        "source_bound": [
+          0.06586850649350648,
+          0.04318181818181818
+        ],
+        "source_all": [
+          0.0,
+          0.07824675324675326
+        ],
+        "source_empirical": [
+          0.004261363636363619,
+          0.075
+        ],
+        "strip_bound": [
+          0.056452922077922074,
+          0.04127435064935065
+        ],
+        "strip_all": [
+          0.0,
+          0.07171266233766234
+        ],
+        "strip_empirical": [
+          0.004058441558441553,
+          0.06883116883116883
+        ],
+        "wrapped_cal_bound": [
+          0.08595779220779223,
+          0.034983766233766235
+        ],
+        "wrapped_cal_all": [
+          0.0,
+          0.07824675324675326
+        ],
+        "wrapped_cal_empirical": [
+          0.013920454545454555,
+          0.06887175324675324
+        ],
+        "augmentation_bound": [
+          0.06335227272727272,
+          0.034334415584415585
+        ],
+        "augmentation_all": [
+          0.0,
+          0.06745129870129868
+        ],
+        "augmentation_empirical": [
+          0.0025974025974025844,
+          0.06546266233766233
+        ]
+      },
+      "regimes": [
+        {
+          "from": 1.0,
+          "until": 1.3061224489795973,
+          "policy": "augmentation_all"
+        },
+        {
+          "from": 1.3061224489795973,
+          "until": 1.9517601043024775,
+          "policy": "augmentation_empirical"
+        },
+        {
+          "from": 1.9517601043024775,
+          "until": 27.28014184397163,
+          "policy": "augmentation_bound"
+        },
+        {
+          "from": 27.28014184397163,
+          "until": 100.0,
+          "policy": "defer_all"
+        }
+      ]
+    }
+  }
+}

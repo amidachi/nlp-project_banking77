@@ -35,7 +35,7 @@ def load_pilot():
     return records, audit
 
 
-def encode_pilot(name, texts_by_variant, data_hash, threads):
+def encode_pilot(name, texts_by_variant, data_hash, threads, namespace="kazakh_pilot"):
     import onnxruntime as ort
     from tokenizers import Tokenizer
 
@@ -54,7 +54,7 @@ def encode_pilot(name, texts_by_variant, data_hash, threads):
             raise ValueError(f"Missing or changed model asset {asset}; run the existing preparation script")
     config = {"encoder": spec, "max_tokens": TOKEN_LIMIT, "data_content_sha256": data_hash}
     signature = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:20]
-    destination = CACHE / "kazakh_pilot" / name / signature
+    destination = CACHE / namespace / name / signature
     destination.mkdir(parents=True, exist_ok=True)
     tokenizer = Tokenizer.from_file(str(assets["tokenizer.json"]))
     tokenizer.no_padding()
@@ -80,11 +80,21 @@ def encode_pilot(name, texts_by_variant, data_hash, threads):
     inputs = session.get_inputs()
     required = {item.name for item in inputs}
     for variant, texts in texts_by_variant.items():
+        if (destination / f"{variant}.npy").is_file():
+            continue
         result = np.empty((len(texts), spec["dimensions"]), dtype=np.float32)
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
         started = perf_counter()
         for offset in range(0, len(texts), spec["batch"]):
             indices = order[offset:offset + spec["batch"]]
+            block = offset // (128 * spec["batch"])
+            checkpoint = destination / f"{variant}-{block}.npy"
+            block_start = block * 128 * spec["batch"]
+            block_end = min(block_start + 128 * spec["batch"], len(texts))
+            if checkpoint.exists():
+                if offset == block_start:
+                    result[order[block_start:block_end]] = np.load(checkpoint, allow_pickle=False)
+                continue
             batch = tokenizer.encode_batch([spec["prefix"] + texts[i] for i in indices])
             mask = np.asarray([item.attention_mask for item in batch], dtype=np.int64)
             fields = {"input_ids": np.asarray([item.ids for item in batch], dtype=np.int64),
@@ -101,7 +111,9 @@ def encode_pilot(name, texts_by_variant, data_hash, threads):
                 vectors = hidden[np.arange(len(indices)), mask.sum(axis=1) - 1]
             vectors = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
             result[indices] = vectors
-            if offset % 50 == 0:
+            if namespace != "kazakh_pilot" and offset + len(indices) == block_end:
+                save_array(checkpoint, result[order[block_start:block_end]])
+            if offset % 512 == 0:
                 print(f"{name}/{variant}: {min(offset+len(indices),len(texts))}/{len(texts)} ({perf_counter()-started:.1f}s)",flush=True)
         if not np.isfinite(result).all():
             raise ValueError("Non-finite Kazakh vectors")

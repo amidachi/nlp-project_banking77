@@ -2,9 +2,48 @@
 
 NLP Course Final Project · Autumn 2026 · Karatorgayeva Dina, Alisheva Anel, Lain Adema
 
-This project studies **selective intent routing**. Given a banking support request, a classifier proposes one of 77 intents. A separate score determines whether to accept that prediction or defer the request to an operator. The main English experiment tests whether agreement with nearby training examples improves routing when a customer adds greetings and polite phrases. A supplementary Kazakh pilot evaluates transfer of those English-fitted classifiers and thresholds without Kazakh tuning.
+We study how greetings, polite requests and closing phrases affect a banking chatbot's reliability. A classifier predicts one of 77 customer intents. A confidence score determines whether to route the request automatically or send it to a human operator. We measure the fraction handled automatically (coverage) and the fraction of those decisions that are wrong (selective risk).
 
 [Read the project report (PDF)](output/pdf/banking77-report.pdf)
+
+<!-- robustness:begin -->
+## Routing on unseen conversational templates
+
+BGE-small and EmbeddingGemma use 12 templates for training and calibration and 12 different templates for the paired official test. Each of eight grouped splits refits both classifiers, the lexical probability weight (0–1), both learned gates and all thresholds. Training augmentation adds one wrapped copy per fit example. The nearest-neighbor index uses only original fit examples.
+
+Results below use the gate with neighbors and one-sided Clopper–Pearson bounds on a predetermined threshold grid. Bonferroni correction covers 51 candidates and five gates per fitted encoder and calibration condition. Eligible thresholds have upper bounds at most 5%. Certification assumptions concern independent calibration draws from a matching population. Test errors under new templates are measured separately. Values are mean ± sample SD across splits on the same 3,080 requests.
+
+| Encoder | Strategy | Held-out accuracy (%) | Coverage (%) | Accepted risk (%) |
+| --- | --- | ---: | ---: | ---: |
+| BGE-small | Original training and calibration | 90.31 ± 0.75 | 80.78 ± 3.92 | 1.70 ± 0.74 |
+| BGE-small | Strip social phrases | 91.82 ± 0.33 | 85.42 ± 2.75 | 1.88 ± 0.50 |
+| BGE-small | Wrapped calibration | 90.31 ± 0.75 | 81.52 ± 2.65 | 1.70 ± 0.49 |
+| BGE-small | Augmented training and wrapped calibration | 92.63 ± 0.41 | 86.62 ± 2.24 | 1.90 ± 0.42 |
+| EmbeddingGemma | Original training and calibration | 92.18 ± 0.34 | 93.41 ± 2.97 | 4.59 ± 1.16 |
+| EmbeddingGemma | Strip social phrases | 92.83 ± 0.29 | 94.35 ± 2.59 | 4.35 ± 0.92 |
+| EmbeddingGemma | Wrapped calibration | 92.18 ± 0.34 | 91.40 ± 1.35 | 3.82 ± 0.48 |
+| EmbeddingGemma | Augmented training and wrapped calibration | 93.25 ± 0.25 | 93.66 ± 1.59 | 3.66 ± 0.61 |
+
+For each of the four encoders we also refit the original classifier and both gates on the same eight splits. The following table compares thresholds on original messages using the gate with neighbors.
+
+| Encoder | Empirical coverage (%) | Upper-bound coverage (%) | Empirical risk (%) | Upper-bound risk (%) | Splits above 5% (bound) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BGE-small | 96.27 ± 1.01 | 89.54 ± 2.09 | 4.22 ± 0.53 | 2.06 ± 0.49 | 0/8 |
+| EmbeddingGemma | 99.87 ± 0.13 | 96.57 ± 1.64 | 5.51 ± 0.15 | 3.92 ± 0.65 | 0/8 |
+| Jina v5 Nano | 98.18 ± 1.39 | 91.93 ± 1.68 | 6.47 ± 0.79 | 3.74 ± 0.82 | 1/8 |
+| Qwen3 | 93.26 ± 2.00 | 83.95 ± 4.77 | 4.25 ± 0.63 | 2.00 ± 0.60 | 0/8 |
+
+Paired comparison of the source gate with vs. without neighbors on the initial six-template stress test. Negative Δ AURC favors adding neighbors. The two-sided sign test uses paired split differences, with Holm adjustment for four encoders.
+
+| Encoder | Δ AURC × 1,000 | Δ empirical coverage (pp) | Lower AURC (splits) | Holm p |
+| --- | ---: | ---: | ---: | ---: |
+| BGE-small | -3.10 ± 1.21 | 2.03 ± 2.67 | 8/8 | 0.0312 |
+| EmbeddingGemma | 1.26 ± 3.94 | 0.13 ± 0.22 | 5/8 | 0.7266 |
+| Jina v5 Nano | -0.18 ± 0.59 | 0.28 ± 0.41 | 6/8 | 0.5781 |
+| Qwen3 | -0.52 ± 0.27 | 1.67 ± 1.60 | 8/8 | 0.0312 |
+
+Per-split counts, calibration bounds and all five scores are available in the [results directory](results/robustness/). The testing framework follows [Angelopoulos et al.](https://arxiv.org/abs/2110.01052).
+<!-- robustness:end -->
 
 ## Results
 
@@ -54,17 +93,17 @@ Every row uses the same 8,006 fit, 999 development, 998 calibration and 3,080 pa
 
 The 5% constraint is empirical calibration error. It does not guarantee a 5% test error rate. Coverage must be assessed alongside accepted error. The report compares all five routing policies per encoder and includes 10,000-draw paired bootstrap intervals for the neighbor ablations.
 
-The preset uniform average of six linear semantic heads reaches **95.26%** on the full-training official test (2,934 / 3,080). It exceeds the cited SPACE-3 point score of 94.94% by 0.32 percentage points. This predefined baseline is evaluated separately from the development-selected candidate.
-
-The development-selected six-encoder classification follow-up reaches **94.29%** on the official test after refitting on all training rows (2,904 / 3,080). Its nonzero probability weights (rounded to three decimals) are: embeddinggemma=1.000.
+The development-selected classifier, a single EmbeddingGemma head, reaches **94.29%** after refitting on all training rows (2,904/3,080). The preset uniform six-head average reaches **95.26%** (2,934/3,080). Both are comparable in magnitude to SPACE-3's published 94.94%. Paired SPACE-3 predictions are unavailable for a significance test.
 
 These extensions were added after the initial test evaluation. Fusion weights and ensemble components are selected on grouped development data. The report documents the independent routing and full-training classification protocols.
 
 ## Kazakh synthetic pilot (unreviewed)
 
-A supplementary [Kazakh pilot](data/kazakh_pilot/) contains **200 LLM-generated query pairs** across ten selected BANKING77 intents, with 20 base queries per intent. Each conversational variant preserves its full base query and adds one of ten saved greeting/politeness patterns. The 400 texts represent 200 dependent pairs.
+A supplementary [Kazakh pilot](data/kazakh_pilot/) contains **200 synthetic query pairs** across ten selected BANKING77 intents, with 20 base queries per intent. Each conversational variant preserves its full base query and adds one of ten saved greeting and politeness patterns. The 400 texts represent 200 dependent pairs.
 
-The corpus is **synthetic and unreviewed**. There is no documented per-item human annotation or independent second review. The [annotation status](data/kazakh_pilot/review.json) stores the dataset size, pending checks and data hashes. The generated files and frozen evaluation snapshot are preserved. These are not real customer messages or a human-authored corpus.
+The pilot awaits item-level language and intent review. The [generation manifest](data/kazakh_pilot/generation.json) records the available provenance, templates and hashes. The [evaluation manifest](data/kazakh_pilot/review.json) identifies the exact version evaluated.
+
+Restricting the 1-NN retrieval index to the ten represented intents increases EmbeddingGemma accuracy on conversational queries from 41/200 (20.5%) to 96/200 (48%). The smaller index assumes prior knowledge of the available intents. [Label-space and representation diagnostics](results/diagnostics.json)
 
 Run `python kazakh_pilot.py --evaluation` to verify counts, exact paired transformations, duplicate texts, provenance and data hashes. Running without `--evaluation` checks the generated snapshot. These commands check structure, not fluency or semantic correctness. See the [corpus documentation](data/kazakh_pilot/README.md).
 
@@ -77,7 +116,9 @@ Run `python kazakh_pilot.py --evaluation` to verify counts, exact paired transfo
 | EmbeddingGemma-300M | 17.50% | 19.50% | **20.50%** | 16.00% | 71.25% (57/80) |
 | Jina v5 Nano | 10.50% | 10.50% | 7.50% | 10.00% | 91.30% (63/69) |
 
-The highest observed conversational accuracy is 41/200 from EmbeddingGemma 1-NN, also 41/200 on base queries. Fusion accuracy changes are −0.5, −1.5, −1.0 and +1.0 percentage points in table order; all four nominal 95% intervals include zero. This pilot provides no clear directional accuracy effect of the ten conversational patterns. It does expose failure of the unadapted English configurations: none of the 20 encoder-policy combinations reaches 5% accepted error on conversational Kazakh. These are failure-analysis results, not successful Kazakh deployment or a Kazakh SotA claim. The English and Kazakh tests differ in scenarios and label populations as well as language.
+The strongest 77-way conversational classifier is EmbeddingGemma 1-NN at 41/200, also 41/200 on base queries. Fusion accuracy changes are −0.5, −1.5, −1.0 and +1.0 percentage points in table order. All four nominal 95% intervals include zero. None of the 20 encoder-policy combinations reaches 5% accepted error on conversational Kazakh. The English and Kazakh tests differ in scenarios and label populations as well as language.
+
+In a separate exploratory split, we used 100 conversational examples for local threshold selection and 100 for evaluation. EmbeddingGemma’s empirical gate accepted six evaluation requests and misrouted four. The other three gates deferred every request. The corrected 95% upper bound requires at least 167 error-free calibration acceptances to clear 5%, so the 100-example calibration half cannot support a nonempty policy under that rule.
 
 `python kazakh_benchmark.py --check-encoding --threads 4` checks fresh English vectors in the same complete quantization batches as the original cache. All four encoders have minimum cosine similarity above 0.9999 in the saved [encoding audit](results/kazakh_pilot/encoding_parity.json). `python kazakh_pilot.py --evaluation --results results/kazakh_pilot` independently recomputes accuracy, both macro-F1 definitions, acceptance/error counts and tie-aware AURC from saved predictions using only the standard library. Its [saved audit](results/kazakh_pilot/audit.json) passes for all four encoders.
 
@@ -100,15 +141,24 @@ python routing_analysis.py --results results/modern/jina-v5
 python extended_benchmark.py --modern --threads 4
 python kazakh_pilot.py --evaluation
 python kazakh_benchmark.py --threads 4
+python diagnostics.py
+python -m unittest -v test_robustness
+python robustness_inputs.py --threads 4
+python robustness_benchmark.py --threads 2
+python robustness_benchmark.py --legacy --threads 2
+python robustness_summary.py
+python report.py
 ```
 
 `prepare.py` checks the data hashes, downloads the pinned 34 MB ONNX encoder and its tokenizer, and caches normalized embeddings in `cache/`. The files in `data/` are included, so the first run needs network access for the model only. `python prepare.py --data-only` checks just the dataset. `--threads` controls ONNX CPU threads.
 
 `run_experiment.py` uses a fixed seed (42) and groups normalized duplicate texts within the official training file. It fits the heads on 8,006 examples, selects the fusion weight and fits correctness models on 999 development examples, and selects thresholds on 998 separate calibration examples. The official test stays paired by row index. A separate full-training run supplies the benchmark comparison.
 
+`robustness_benchmark.py` refits the pipeline on seeds 42–49 with two CPU threads. The initial run used four. With the same seed and BGE-small weight, the repeated fit scores 2,880/3,080 on original queries, versus 2,882/3,080 initially. Both sets of measurements are archived. The repeated experiment uses the full lexical weight grid (0 to 1 in steps of 0.1). Use `--resume` to continue interrupted repetitions with the same inputs. The `--legacy` option selects the six-template protocol across four encoders.
+
 `extended_benchmark.py` adds BGE-base and E5-base-v2 (110 MB of int8 weights each). It selects a classifier on 1,997 grouped development rows and refits the heads on the full training set for an additional official-test comparison. This follow-up was planned after the first official-test evaluation.
 
-`modern_benchmark.py` compares Qwen3-Embedding-0.6B (June 2025), EmbeddingGemma-300M (September 2025), and the classification-specific Jina v5 Nano checkpoint (February 2026). Every encoder uses the same fit/development/calibration/test rows. Each experiment compares a learned linear classifier, cosine 1-nearest-neighbor classification, lexical/semantic probability fusion, and five routing policies. Fusion weights and gates are fitted independently per encoder; test results do not select their settings. This extension was added after feedback on the initial report.
+`modern_benchmark.py` compares Qwen3-Embedding-0.6B (June 2025), EmbeddingGemma-300M (September 2025), and the classification-specific Jina v5 Nano checkpoint (February 2026). Every encoder uses the same fit/development/calibration/test rows. Each experiment compares a learned linear classifier, cosine 1-nearest-neighbor classification, lexical/semantic probability fusion, and five routing policies. Each encoder has its own development-selected fusion weight and gates.
 
 The script downloads about 614 MB, 309 MB, and 247 MB of quantized weights respectively, plus tokenizers. It checks pinned revisions and SHA-256 hashes in `modern_benchmark.py`. Encoding uses CPU ONNX Runtime with four threads and resumable batch caches. `--threads` adjusts inference threads; `--encode-only` prepares embeddings without fitting classifiers. Run the encoders sequentially on a machine with limited RAM. The output includes `encoder.json` with source, revision, hashes, task prefix, pooling, token limit and truncation counts.
 
@@ -124,6 +174,10 @@ Qwen's dynamic-int8 export uses batch size 1. A controlled probe found that the 
 | [prepare.py](prepare.py) | Verified assets, transformation templates and CPU embedding generation |
 | [run_experiment.py](run_experiment.py) | Models, data splits, threshold selection and evaluation |
 | [routing_analysis.py](routing_analysis.py) | Routing count audit and paired test-row bootstrap |
+| [robustness_inputs.py](robustness_inputs.py) | Disjoint sets of 12 training and 12 test templates and the phrase-removal rules |
+| [robustness_benchmark.py](robustness_benchmark.py) | Repeated fits, error bounds, original and adapted classifiers |
+| [robustness_summary.py](robustness_summary.py) | Split-level count checks, Holm adjustment and automatic README tables |
+| [diagnostics.py](diagnostics.py) | Within-pair cosine and Kazakh 10- vs. 77-intent retrieval |
 | [extended_benchmark.py](extended_benchmark.py) | Follow-up with larger encoders and model selection |
 | [modern_benchmark.py](modern_benchmark.py) | Pinned 2025-2026 encoders and the same classification/routing protocol |
 | [kazakh_pilot.py](kazakh_pilot.py) | Structural/provenance validation of the generated corpus and frozen evaluation snapshot |
@@ -141,9 +195,11 @@ Qwen's dynamic-int8 export uses batch size 1. A controlled probe found that the 
 | [results/modern_ensemble_predictions.csv](results/modern_ensemble_predictions.csv) | Development-selected candidate and baseline predictions on the official test |
 | [report.py](report.py) | Report source with tables and graph built from the saved results |
 
-To build the PDF, install `reportlab==4.4.9` and run `python report.py`. Windows Times New Roman and common Linux Liberation/DejaVu serif fonts are supported. Set `--font-dir` if using a custom font location.
+For a quick check using the archived results, install the packages in `requirements.txt` and run `make check`. Run `make report` to rebuild the PDF or `make reproduce` for the full CPU experiment. Windows Times New Roman and common Linux Liberation/DejaVu serif fonts are supported. Set `--font-dir` in `report.py` for a custom font location. The explicit Python commands above work without Make.
 
 ## Data and model attribution
+
+The [MIT license](LICENSE) applies to the project code. The data and model licenses are listed below.
 
 The original BANKING77 files are attributed to PolyAI and distributed under [CC BY 4.0](data/LICENSE.txt). They come from the [pinned upstream revision](https://github.com/PolyAI-LDN/task-specific-datasets/tree/9d081458ff52e53cf7e848f414e6e9344e4e6696/banking_data), introduced by [Casanueva et al. (2020)](https://aclanthology.org/2020.nlp4convai-1.5/). The synthetic wording changes are generated by this project. The base intent labels come from the upstream dataset.
 

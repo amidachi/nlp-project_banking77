@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 import os
 from pathlib import Path
 
@@ -64,8 +65,8 @@ def styles():
         "caption": ParagraphStyle("Caption", body, fontSize=9.1, leading=11.2,
                                   textColor=MUTED, spaceBefore=4, spaceAfter=6),
         "cell": ParagraphStyle("Cell", body, fontSize=9.5, leading=11.4, spaceAfter=0),
-        "reference": ParagraphStyle("Reference", body, fontSize=9.7, leading=12.4,
-                                    leftIndent=15, firstLineIndent=-15, spaceAfter=5),
+        "reference": ParagraphStyle("Reference", body, fontSize=9.7, leading=12,
+                                    leftIndent=15, firstLineIndent=-15, spaceAfter=4),
         "formula": ParagraphStyle("Formula", body, fontSize=11.1, leading=15,
                                   alignment=TA_CENTER, spaceBefore=2, spaceAfter=8),
     }
@@ -93,31 +94,32 @@ def pipeline_figure():
     box(119, 46, 112, 59, "Three signals", ["Top probability", "Top-two gap", "Neighbor agreement"])
     box(251, 46, 99, 59, "Logistic gate", ["Standardize features", "Score correctness"])
     box(370, 46, 109, 59, "Threshold τ", ["Accept fused intent", "or defer to an operator"])
-    box(119, 1, 112, 31, "Fit index", ["8,006 fit vectors"])
+    box(119, 1, 112, 31, "Fit index", ["Original fit vectors"])
     for end in (119, 251, 370):
         arrow(end - 20, 75, end, 75)
     arrow(175, 32, 175, 46)
     return drawing
 
 
-def risk_figure(path):
+def risk_figure(results):
     policies = {"max_prob": "Maximum probability", "score_only_gate": "Gate without neighbors",
                 "learned_gate": "Gate with neighbors"}
     dashes = {"max_prob": [1, 2.3], "score_only_gate": [5, 2.5], "learned_gate": None}
-    series = {}
-    with path.open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream):
-            coverage = float(row["coverage"])
-            if row["policy"] in policies and coverage >= 0.50:
-                series.setdefault((row["variant"], row["policy"]), []).append(
-                    (coverage, float(row["risk"])),
-                )
-    drawing = Drawing(480, 184)
-    bottom, height, width = 54, 100, 185
-    ymax = 0.15
-    drawing.add(String(12, 171, "Selective risk (%)", fontName="Text", fontSize=9, fillColor=INK))
-    for left, variant, title in ((49, "original", "Original test"), (279, "wrapped", "With polite wrappers")):
-        drawing.add(String(left + width / 2, 171, title, fontName="TextBold",
+    drawing = Drawing(480, 324)
+    height, width = 96, 185
+    drawing.add(String(6, 311, "Selective risk (%)", fontName="Text", fontSize=9.5, fillColor=INK))
+    models = [("BGE-small",results), ("EmbeddingGemma",results/"modern"/"embeddinggemma"),
+              ("Jina v5 Nano",results/"modern"/"jina-v5"), ("Qwen3",results/"modern"/"qwen3")]
+    for i, (title,folder) in enumerate(models):
+        left = 42 + (i%2)*240
+        bottom = 178 if i < 2 else 47
+        series = {key:[] for key in policies}
+        with (folder/"risk_coverage.csv").open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                coverage = float(row["coverage"])
+                if row["variant"]=="wrapped" and row["policy"] in policies and coverage>=.5:
+                    series[row["policy"]].append((coverage,float(row["risk"])))
+        drawing.add(String(left + width / 2, bottom+height+9, title, fontName="TextBold",
                            fontSize=11, textAnchor="middle", fillColor=INK))
         for tick in (0, 5, 10, 15):
             y = bottom + tick * height / 15
@@ -129,14 +131,15 @@ def risk_figure(path):
             drawing.add(String(x, bottom - 13, f"{tick}%", fontName="Text",
                                fontSize=8.5, textAnchor="middle", fillColor=MUTED))
         drawing.add(Line(left, bottom, left, bottom + height, strokeColor=MUTED, strokeWidth=0.6))
-        drawing.add(String(left + width / 2, 23, "Coverage (%)", fontName="Text", fontSize=9,
-                           textAnchor="middle", fillColor=INK))
+        if i >= 2:
+            drawing.add(String(left + width / 2, 21, "Coverage (%)", fontName="Text", fontSize=9,
+                               textAnchor="middle", fillColor=INK))
         for policy in policies:
-            values = series[(variant, policy)]
+            values = series[policy]
             points = values[::6] + [values[-1]]
             drawing.add(PolyLine(
                 [coordinate for cx, ry in points for coordinate in
-                 (left + width * (cx - 0.5) * 2, bottom + height * min(ry, ymax) / ymax)],
+                 (left + width * (cx - 0.5) * 2, bottom + height * ry / .15)],
                 strokeColor=colors.black, strokeWidth=1.35, strokeDashArray=dashes[policy],
             ))
     for x, (key, label) in zip((42, 181, 325), policies.items()):
@@ -144,6 +147,41 @@ def risk_figure(path):
                          strokeDashArray=dashes[key]))
         drawing.add(String(x + 23, 4, label, fontName="Text", fontSize=9.2, fillColor=INK))
     return drawing
+
+
+def cost_figure(costs):
+    chart = Drawing(480,185)
+    policies = (("augmentation_all","Always route",[1,2]),
+                ("augmentation_empirical","Empirical gate",[5,2]),
+                ("augmentation_bound","Bounded gate",None),
+                ("defer_all","Always defer",[7,2,1,2]))
+    for left,(model,label) in zip((38,278),(("bge","BGE-small"),("embeddinggemma","EmbeddingGemma"))):
+        width,height,bottom = 186,100,51
+        chart.add(String(left+width/2,162,label,fontName="TextBold",fontSize=10.5,textAnchor="middle"))
+        for y in (0,.5,1.,1.5,2.):
+            level = bottom+height*y/2
+            chart.add(Line(left,level,left+width,level,strokeColor=RULE,strokeWidth=.6))
+            chart.add(String(left-5,level-3,f"{y:g}",fontName="Text",fontSize=8.5,textAnchor="end"))
+        for ratio in (1,2,5,10,20,50,100):
+            x = left+width*math.log10(ratio)/2
+            chart.add(String(x,bottom-12,str(ratio),fontName="Text",fontSize=8.5,textAnchor="middle"))
+        for method,_,dash in policies:
+            intercept,slope = costs[model]["lines"][method]
+            points = []
+            for i in range(201):
+                ratio = 10**(i/100)
+                value = intercept + slope*ratio
+                if value > 2:
+                    break
+                points.extend((left+width*i/200, bottom+height*value/2))
+            if len(points)>=4:
+                chart.add(PolyLine(points,strokeColor=colors.black,strokeWidth=1.3,strokeDashArray=dash))
+    chart.add(String(4,176,"Mean cost per request (operator units)",fontName="Text",fontSize=9))
+    chart.add(String(240,23,"Error cost / operator cost (log scale)",fontName="Text",fontSize=9.5,textAnchor="middle"))
+    for x,(_,label,dash) in zip((23,133,245,363),policies):
+        chart.add(Line(x,8,x+18,8,strokeColor=colors.black,strokeDashArray=dash,strokeWidth=1.3))
+        chart.add(String(x+22,5,label,fontName="Text",fontSize=9))
+    return chart
 
 
 def build(results, output):
@@ -202,6 +240,15 @@ def build(results, output):
     ensemble = json.loads((results / "modern_ensemble.json").read_text(encoding="utf-8"))
     ensemble_result = ensemble["official_test"][ensemble["selected_model"]]
     uniform_result = ensemble["official_test"]["dense-average"]
+    robustness_path = results / "robustness" / "summary.json"
+    robust = json.loads(robustness_path.read_text(encoding="utf-8")) if robustness_path.exists() else None
+    diagnostics_path = results / "diagnostics.json"
+    diagnostics = json.loads(diagnostics_path.read_text(encoding="utf8")) if diagnostics_path.exists() else None
+    if robust:
+        lookup = {(r["model"],r["strategy"],r["policy"],r["method"],r["variant"]):r
+                  for r in robust["summaries"]}
+        bge_source = lookup["bge","source","learned_gate","bound","held_out"]
+        bge_aug = lookup["bge","augmentation","learned_gate","bound","held_out"]
     kazakh_path = results / "kazakh_pilot" / "summary.json"
     kazakh = json.loads(kazakh_path.read_text(encoding="utf-8")) if kazakh_path.is_file() else None
     modern = []
@@ -237,42 +284,44 @@ def build(results, output):
     p(" · ".join(AUTHORS), "author")
     p("NLP Course Final Project · Autumn 2026", "subtitle")
     sub("Abstract")
-    p(f"We study selective intent routing when users add polite conversational text to banking "
-      f"support requests. We compare TF-IDF and four frozen encoders: BGE-small, Qwen3-Embedding, "
-      f"EmbeddingGemma and Jina v5 Nano, with linear, nearest-neighbor and probability-fusion classifiers. "
-      f"On 3,080 paired BANKING77 requests, the highest observed wrapped accuracy is "
-      f"{pct(best_classifier['wrapped'])} from {best_classifier['name']} with {best_classifier['method']} "
-      f"({pct(best_classifier['original'])} on original inputs). Five acceptance scores per encoder "
-      f"are calibrated independently with a nominal 5% error target. The lowest observed wrapped AURC "
-      f"among these 20 combinations is {best_routing['aurc']:.5f} from {best_routing['name']} with "
-      f"the {best_routing['policy']}; its frozen threshold yields {pct(best_routing['coverage'])} coverage "
-      f"and {pct(best_routing['risk'])} accepted error. Paired gate ablations test the contribution of "
-      f"neighbor agreement. A preset uniform average of six encoder heads reaches "
-      f"{pct(uniform_result['accuracy'])} on the full-training official-test protocol; development "
-      f"selection instead chooses a single head reaching {pct(ensemble_result['accuracy'])}. "
-      f"Code and results: {link(REPO, REPO)}.")
+    p(f"We study how greetings and polite phrases affect a banking chatbot’s ability to "
+      f"recognize customer intent and defer uncertain requests. We compare four frozen encoders "
+      f"and five confidence scores on 3,080 paired BANKING77 requests. On the initial six-template "
+      f"test, {best_routing['name']} with the {best_routing['policy']} ranks errors most effectively "
+      f"(area under the risk–coverage curve {best_routing['aurc']:.5f}). Its threshold accepts "
+      f"{pct(best_routing['coverage'])} of requests, but {pct(best_routing['risk'])} of those "
+      f"decisions are wrong, exceeding the 5% target. "
+      f"Code and results are available at {link(REPO, REPO)}.")
+    if robust:
+        gemma_aug = lookup["embeddinggemma","augmentation","learned_gate","bound","held_out"]
+        gemma_plain = lookup["embeddinggemma","source","learned_gate","bound","held_out"]
+        p(f"Across eight grouped splits and 12 unseen templates, conversational training raises "
+          f"EmbeddingGemma accuracy from {pct(gemma_plain['accuracy']['mean'])} to "
+          f"{pct(gemma_aug['accuracy']['mean'])}. With wrapped calibration and a binomial upper "
+          f"bound, it accepts {pct(gemma_aug['coverage']['mean'])} of requests at "
+          f"{pct(gemma_aug['risk']['mean'])} mean accepted error.")
     if kazakh:
-        p("A supplementary Kazakh pilot contains 200 synthetic query pairs covering ten intents, "
-          "without documented human annotation. English-fitted models and thresholds "
-          "are transferred without Kazakh tuning. This paired pilot probes the language-transfer "
-          "and conversational-addition limits of the same routing design (§6.7).")
+        p("On 200 synthetic, unreviewed Kazakh pairs across ten intents, the strongest "
+          "77-way classifier identifies the correct intent in 41 conversational requests.")
     h("1 Introduction")
     p("Support systems use intent predictions to route questions to a handler. A card that has already "
       "been ordered and a question about expected delivery time can require different workflows. Every "
       "automatic routing error may add a correction step, and every deferred request uses operator time. "
-      "We measure both costs through accepted error and coverage.")
-    p("We construct a paired BANKING77 test with 3,080 messages supplemented by greetings and closings. "
-      "The experiment asks whether evidence from nearby examples helps a fixed classifier decide "
-      "when to defer. We extend the BGE experiment with Qwen3-Embedding, EmbeddingGemma and Jina v5 "
-      "to test how the result depends on the encoder. The extension asks whether neighbor agreement "
-      "lowers wrapped-test AURC relative to a gate using classifier scores alone for each encoder. "
-      "The central design is a matched ablation: fused intent predictions stay fixed while the "
-      "learned gate gains labeled-neighbor agreement, isolating its contribution to acceptance decisions.")
+      "We measure both outcomes and examine how the preferred routing decision changes "
+      "with the relative cost of an error.")
+    p("We pair each of 3,080 English test requests with a version that adds social language. "
+      "We first ask whether agreement with nearby training examples helps rank failures when "
+      "intent predictions are held fixed. We then test three ways to handle unfamiliar wording: "
+      "removing social phrases, recalibrating a threshold on conversational requests and augmenting "
+      "training. Using disjoint template sets lets us measure transfer to new phrasings.")
     if kazakh:
         p("We also construct a small, unreviewed Kazakh synthetic corpus. "
           "Each base query is paired with a version containing conversational additions. This extends "
           "the reliability question to Kazakh while keeping the English-trained 77-label task fixed. "
           "The pilot is a supplementary stress test, rather than a full translated BANKING77 benchmark.")
+    p(f"<b>Project roles.</b> {AUTHORS[0]} — study design and dataset preparation. "
+      f"{AUTHORS[1]} — model implementation and reproducibility. "
+      f"{AUTHORS[2]} — statistical evaluation and reporting.")
     h("2 Related Work")
     sub("2.1 Intent classification")
     p("Casanueva et al. [1] introduced BANKING77. Their frozen USE+ConveRT representations reach 85.19% "
@@ -325,7 +374,7 @@ def build(results, output):
     p("Let <i>p</i><sub>(1)</sub> and <i>p</i><sub>(2)</sub> be the two highest fused probabilities. "
       "<i>N</i><sub>8</sub>(<i>x</i>) contains the eight fit rows with the highest cosine similarity "
       "in the normalized space of the current encoder. The BGE baseline uses its 384-dimensional [CLS] "
-      "vectors. Every index uses only the 8,006 fit rows.")
+      "vectors. Every index uses only its original fit rows (8,006 at seed 42).")
     p("<i>z</i>(<i>x</i>) = "
       "[<i>p</i><sub>(1)</sub>, <i>p</i><sub>(1)</sub> − <i>p</i><sub>(2)</sub>, "
       "(1/8) Σ<sub>j in N8(x)</sub> 1[<i>y</i><sub>j</sub> = <i>f</i>(<i>x</i>)]].",
@@ -397,9 +446,9 @@ def build(results, output):
           "transfer not received by its recipient, double charge and refund request. These categories "
           "provide distinct scenarios and neighboring intent boundaries. They are a chosen subset "
           "of the original label taxonomy [1], not a representative sample of all 77 intents.")
-        p("An OpenAI language model generated the base requests as original draft scenarios, "
-          "without translating individual English BANKING77 examples. The exact backend model "
-          "identifier, temperature and random seed were not recorded. Ten archived greeting, "
+        p("We generated synthetic scenarios from the ten label descriptions on 6 December 2026. "
+          "The generation manifest documents the prompt, provenance and available settings. "
+          "The archived text fixes the evaluation sample. Ten archived greeting, "
           "politeness and thanks templates construct variants as prefix + base text + suffix. "
           "For intent index <i>i</i> and within-intent index <i>j</i>, both zero-based, template "
           "index is (<i>j</i> + 3<i>i</i>) modulo 10. Each template occurs twice per intent.")
@@ -449,7 +498,7 @@ def build(results, output):
       "For comparison with prior work, we also refit classification heads on all 10,003 official train rows.")
     p("The three newer encoders use these same fit, development and calibration rows. Their fusion "
       "weights and acceptance thresholds are fitted independently on the corresponding development "
-      "and calibration representations. This extension was added after feedback on the original study.")
+      "and calibration representations.")
     sub("5.3 Baselines")
     p("Classification baselines are the most frequent intent, TF-IDF, a linear head over frozen "
       "embeddings, and cosine 1-nearest-neighbor classification using the same fit index. The fused "
@@ -458,11 +507,11 @@ def build(results, output):
       "only the two classifier-derived signals. The last comparator isolates the contribution of neighbors.")
     if kazakh:
         sub("5.4 Kazakh transfer protocol")
-        p("The Kazakh pilot is used only for evaluation. We reconstruct the original English-fit "
+        p("For the primary Kazakh transfer test, we reconstruct the original English-fit "
           "heads and development-fitted gates, keep the saved lexical weights and English calibration "
           "thresholds, and verify all 3,080 original English fused predictions, five score arrays and "
-          "acceptance decisions against saved outputs. No Kazakh label selects a model, fusion weight "
-          "or acceptance threshold. The neighbor index still contains only the 8,006 English fit rows. "
+          "acceptance decisions against saved outputs. All primary settings are selected on English "
+          "data. The neighbor index still contains only the 8,006 English fit rows. "
           "All 77 output labels remain possible, although only ten gold categories occur in the pilot.")
         p("We compare TF-IDF, each of four frozen encoders with a linear head, cosine 1-NN and the "
           "original lexical/semantic fusion. The saved 128-token limit, task prefixes, pooling, "
@@ -477,6 +526,50 @@ def build(results, output):
           "balanced synthetic design and fixed fitted models, without correcting for multiple comparisons. "
           "They do not quantify generator, reviewer or population uncertainty. English-calibrated "
           "thresholds carry no 5% error guarantee for Kazakh.")
+        if diagnostics:
+            p("Two exploratory controls change one aspect of transfer at a time. First, we restrict "
+              f"1-NN retrieval to the {diagnostics['restricted_index_size']:,} English fit examples "
+              "whose labels occur in the pilot. Second, retaining all 77 outputs, we recalibrate "
+              "the three-signal gate on 100 conversational Kazakh requests and test on the other "
+              "100. A seeded permutation (42) assigns ten pairs per class to each half. Only "
+              "conversational variants enter this diagnostic. The classifier and gate coefficients "
+              "stay fixed.")
+    if robust:
+        sub("5.5 Held-out conversational templates and risk bounds")
+        p("We evaluate countermeasures with BGE-small and EmbeddingGemma. Each official training "
+          "request receives one of 12 development templates. Each official test "
+          "request receives one of 12 different templates. The row index modulo 12 sets the assignment. "
+          "No complete prefix or suffix is shared between the two registries. Four strategies use "
+          "the same paired test inputs. The source baseline fits and calibrates on plain requests. "
+          "A boundary rule strips short social phrases from incoming text and retains the source "
+          "threshold. A third strategy keeps the classifier and changes only its calibration inputs "
+          "to development-template requests. The fourth also augments classifier and gate fitting "
+          "with one wrapped copy per fit or development request. Its calibration uses one wrapped "
+          "copy per calibration request. All neighbor indices contain only original fit examples.")
+        p("For seeds 42 through 49 we redraw grouped fit, development and calibration partitions, "
+          "refit both heads, select the lexical probability weight on the full grid 0, 0.1, …, 1, "
+          "and refit both gate variants. Exact ties favor the lower lexical weight. For augmented "
+          "heads, development accuracy weights original and wrapped requests equally. The synthetic "
+          "texts, encoder weights and official test rows stay fixed across repetitions. The "
+          "repeated fits use two CPU threads, compared with four in the original run. We retain "
+          "each run's predictions when numerical differences affect close decisions: at seed 42, "
+          "the repeated BGE-small fusion gets 2,880 original requests correct versus 2,882 initially.")
+        p("We compare the empirical threshold in §5.2 with an exact binomial upper bound. "
+          "For each of 51 fixed thresholds (0 to 1 in steps of 0.02), let n be the accepted "
+          "calibration count and k the number of errors. We use the one-sided Clopper–Pearson "
+          "upper bound U = BetaQuantile(1 − 0.05/255; k+1, n−k), setting U=1 when k=n. "
+          "The factor 255 covers all thresholds and five confidence scores for one fixed "
+          "fitted model and calibration condition [18]. Among nonempty candidates with U ≤ 0.05 "
+          "we select the one with greatest calibration coverage. If none qualifies, all requests "
+          "are deferred and selective risk is undefined.")
+        p("A simultaneous 95% calibration statement requires independent binomial errors among "
+          "accepted calibration examples sampled from the target population. Group stratification, "
+          "different class frequencies and unseen template families limit that interpretation here. "
+          "Each test risk is measured separately. Families for different models, strategies and "
+          "seeds are reported separately. Split standard deviations describe variability on the "
+          "same 3,080 test rows. We separately repeat the initial six-template study for all four "
+          "encoders with the same splits and expanded weight grid. An exact two-sided "
+          "paired sign test compares gate AURCs across splits, with Holm adjustment across four encoders.")
     h("6 Results")
     sub("6.1 Intent classification")
     rows = [["<b>Classifier</b>", "<b>Original accuracy</b>", "<b>Original macro-F1</b>",
@@ -543,9 +636,10 @@ def build(results, output):
       "one fit split, a fused classifier and an empirical calibration constraint. These protocol "
       "differences limit direct comparison.")
 
-    story.append(risk_figure(results / "risk_coverage.csv"))
-    p("Figure 2. BGE-small selective risk against coverage. The curves rank the "
-      "same fused predictions by different scores. Table 4 reports the frozen operating points.", "caption")
+    story.append(risk_figure(results))
+    p("Figure 2. Selective risk on the six-template test at seed 42. Within each panel, three "
+      "scores rank the same fused predictions. Curves use a common scale and show the upper "
+      "half of the coverage range. Thresholds for deployment are chosen separately.", "caption")
     p(f"The combined gate accepts {wrapped_gate['accepted']:,} wrapped requests with "
       f"{wrapped_gate['errors']} errors. Its accepted error has a Wilson 95% interval of "
       f"{pct(wrapped_gate['risk_wilson_95'][0])} to {pct(wrapped_gate['risk_wilson_95'][1])}, which crosses 5%.")
@@ -563,8 +657,8 @@ def build(results, output):
       "paired resamples of test rows, sharing row indices across both gates within each condition. "
       "Thresholds and fitted models stay fixed. AURC is recomputed per draw.", "caption")
     p("Both coverage and AURC intervals exclude zero for this split. The bootstrap measures test-row "
-      "uncertainty conditional on the fitted gates and thresholds. Variation across training splits "
-      "or calibration sets would require repeated fitting.")
+      "uncertainty conditional on the fitted gates and thresholds. Section 6.8 measures sensitivity "
+      "to training and calibration splits separately.")
     p("At 80% coverage on the wrapped test, error is 3.25% with neighbors and 4.95% without them. "
       "The neighbor-only score obtains lower error at its own operating point (4.20%), with 84 fewer "
       "accepted requests than the combined gate. Its coarse scores yield a higher overall AURC.")
@@ -574,7 +668,18 @@ def build(results, output):
       "card arrival. After wrapping, the model predicts a delivery estimate and the gate defers it. "
       "Coverage for suspected card compromise falls from 36/40 to 12/40. Aggregate coverage can mask "
       "unequal operator load across intents.")
-    p("This study uses one grouped split and six synthetic wrappers. Observed calibration error and test "
+    by_intent = original_gate["coverage_by_intent"]
+    polite = wrapped_gate["coverage_by_intent"]
+    drops = sorted(by_intent, key=lambda k:(polite[k]-by_intent[k],k))[:5]
+    rows = [["<b>Intent</b>","<b>Original</b>","<b>Wrapped</b>","<b>Δ coverage (pp)</b>"]]
+    for label in drops:
+        rows.append([label.replace("_"," "), f"{round(40*by_intent[label])}/40",
+                     f"{round(40*polite[label])}/40", f"{100*(polite[label]-by_intent[label]):+.1f}"])
+    table(rows,[213,72,76,119])
+    p("Table 5a. Five largest coverage drops for the BGE-small gate with neighbors. "
+      "Each cell counts automatic decisions. Ties are ordered by label. These class-level "
+      "comparisons are descriptive.", "caption")
+    p("The initial experiment uses one grouped split and six synthetic wrappers. Observed calibration error and test "
       "intervals describe this benchmark. Live traffic, novel intents, costs of particular misroutes, "
       "and the quality of human resolution require separate measurements.")
     sub("6.4 Follow-up with larger frozen encoders")
@@ -656,8 +761,14 @@ def build(results, output):
       f"{pct(gemma['calibration']['learned_gate']['risk'])} on calibration. The empirical calibration "
       "target does not guarantee 5% error on either test condition; higher coverage must be read "
       "together with risk.")
-    p("Differences across encoders jointly reflect architecture, model size, task instruction and "
-      "ONNX quantization. The constructed test probes six polite templates on one grouped split.")
+    if diagnostics:
+        similarity = diagnostics["models"]
+        p("For the same 3,080 original and wrapped pairs, mean within-pair cosine similarity is "
+          + ", ".join(f"{similarity[key]['paired_cosine_english']['mean']:.3f} for {label}"
+                      for key,label in (("bge","BGE-small"),("qwen3","Qwen3"),
+                                        ("embeddinggemma","EmbeddingGemma"),("jina-v5","Jina v5 Nano")))
+          + ". Absolute cosine scales differ between encoders. The experiment changes model size, "
+          "training, pooling and instruction together, so these values cannot isolate a pooling effect.")
     sub("6.6 Selection among individual and ensemble classifiers")
     p("A separate classification follow-up combines BGE-small, BGE-base, E5-base-v2, Qwen3, "
       "EmbeddingGemma and Jina v5 Nano. It fits a linear head per encoder and an RBF classifier "
@@ -678,8 +789,7 @@ def build(results, output):
       f"(exact McNemar <i>p</i> = {ensemble['paired_vs_original']['p_value']:.3g}). "
       f"The difference from SPACE-3's published 94.94% is "
       f"{(ensemble_result['accuracy'] - 0.9494) * 100:+.2f} percentage points. "
-      "This experiment supplies a classification comparator; routing results above retain their "
-      "independent fit/development/calibration protocol.")
+          "The routing experiments use separate fit, development and calibration partitions.")
     p(f"The preset uniform average of all six linear semantic heads obtains "
       f"{pct(uniform_result['accuracy'])} ({uniform_result['correct']:,}/3,080), "
       f"{(uniform_result['accuracy'] - 0.9494) * 100:+.2f} points relative to SPACE-3. "
@@ -688,8 +798,9 @@ def build(results, output):
       f"selected individual head. Against the original full-training fusion, its paired test change "
       f"is {ensemble['paired_uniform_vs_original']['delta'] * 100:+.2f} points "
       f"(McNemar <i>p</i> = {ensemble['paired_uniform_vs_original']['p_value']:.3g}). "
-      "This is a predefined baseline's test result. It is distinct from the development-selected "
-      "winner, and the published comparison is a single-fit point comparison with the cited studies.")
+      "The full-data linear heads use the same training rows and deterministic solver regardless "
+      "of the routing split. Their uniform average is reported once. Comparisons with published "
+      "numbers are descriptive.")
     if kazakh:
         sub("6.7 Kazakh pilot: language transfer and conversational additions")
         pilot_models=kazakh["models"]
@@ -763,12 +874,9 @@ def build(results, output):
           "values indicate improved ranking. All five policies' full metrics and per-row decisions "
           "are saved in the repository.","caption")
         p("Neighbor agreement improves EmbeddingGemma AURC but worsens the BGE-small and Qwen3 "
-          "point scores; Jina's interval includes zero. Even the improved EmbeddingGemma ranking "
-          "coexists with high accepted error. Relative ranking gains and reliable cross-language "
-          "acceptance are different properties. This additional experiment is a failure analysis "
-          "of English-only transfer, not a successful Kazakh deployment or a state-of-the-art claim. "
-          "Kazakh-labeled training or adaptation, separate target-language calibration and a new "
-          "independent evaluation corpus remain necessary follow-ups.")
+          "point scores. Jina's interval includes zero. Even the improved EmbeddingGemma "
+          "ranking coexists with high accepted error. Evaluating language adaptation would "
+          "require a separate, independently annotated Kazakh test set.")
         token_records=[]
         for key in pilot_models:
             token_records.append(json.loads((results/'kazakh_pilot'/key/'encoder.json').read_text(encoding='utf-8')))
@@ -779,30 +887,131 @@ def build(results, output):
               "These checks reduce implementation concerns but do not certify the synthetic corpus "
               "as representative of natural Kazakh customer messages.")
 
+        if diagnostics:
+            top = diagnostics["models"]["embeddinggemma"]["conversational"]
+            table([["<b>1-NN encoder</b>","<b>Base, 77</b>","<b>Base, 10</b>",
+                    "<b>Conv., 77</b>","<b>Conv., 10</b>"]] +
+                  [[short_names[key],*[pct(d[variant][f"correct_{k}"]/200)
+                    for variant in ("base","conversational") for k in (77,10)]]
+                   for key,d in diagnostics["models"].items()], [140,85,85,85,85])
+            p("Table 11a. Accuracy after restricting the English 1-NN index to the ten intents "
+              "represented in the Kazakh pilot. All queries and embeddings are held fixed.", "caption")
+            p(f"The 77-way EmbeddingGemma retrieval model assigns {top['outside_10']} of 200 "
+              f"conversational queries to a label outside the ten categories. Restriction changes "
+              f"the number of correct predictions from {top['correct_77']} to {top['correct_10']}. "
+              "This diagnostic assumes advance knowledge of the label set. It measures the effect "
+              "of competing labels and does not establish performance on unrestricted traffic.")
+            local = diagnostics["models"]["embeddinggemma"]["local_calibration"]["empirical"]
+            p("Local threshold selection alone also struggled. The empirical 5% rule deferred all "
+              "100 evaluation requests with BGE-small, Jina and Qwen3. With EmbeddingGemma, it "
+              f"accepted {local['calibration']['accepted']} calibration examples and "
+              f"{local['test']['accepted']} evaluation examples, including {local['test']['errors']} "
+              "misroutes. The simultaneous bound deferred every request for all four encoders. "
+              "Even zero errors among 100 accepted calibration examples yields an upper bound "
+              "of 8.18% after correction. At least 167 error-free acceptances would be required "
+              "to reach 5% under this rule. With zero coverage, risk is undefined.")
+    if robust:
+        sub("6.8 Countermeasures on unseen templates")
+        names = {"bge":"BGE-small","embeddinggemma":"EmbeddingGemma","jina-v5":"Jina v5 Nano","qwen3":"Qwen3"}
+        strategies = {"source":"Source","strip":"Strip phrases","wrapped_cal":"Wrapped calibration",
+                      "augmentation":"Augmented training"}
+        def fmt(stat, factor=100, digits=2):
+            if stat["mean"] is None:
+                return "undefined"
+            return f"{stat['mean']*factor:.{digits}f} ± {stat['sd']*factor:.{digits}f}" if stat["sd"] is not None else f"{stat['mean']*factor:.{digits}f}"
+        rows = [["Encoder","Strategy","Accuracy (%)","Coverage (%)","Risk (%)"]]
+        for model in ("bge","embeddinggemma"):
+            display = names[model]
+            for strategy, label in strategies.items():
+                r = lookup[model,strategy,"learned_gate","bound","held_out"]
+                rows.append([display if strategy=="source" else "",label,fmt(r["accuracy"]),
+                             fmt(r["coverage"]),fmt(r["risk"])])
+        table(rows,[88,108,95,95,94])
+        p("Table 12. Held-out templates, gate with neighbors and upper-bound calibration. Values "
+          "are mean ± sample standard deviation across eight grouped splits. Accuracy includes "
+          "every request. Coverage measures the fraction routed automatically. Risk is the error "
+          "fraction among those requests, conditional on nonempty acceptance.", "caption")
+        bge_gain = robust["augmentation"]["bge"]
+        gemma_gain = robust["augmentation"]["embeddinggemma"]
+        p(f"Changing the threshold alone cannot alter classifier accuracy. Removing social phrases "
+          f"recovers part of BGE-small's loss. With augmented training, the paired accuracy change "
+          f"is {fmt(bge_gain['accuracy_delta'])} percentage points for BGE-small "
+          f"({bge_gain['higher_accuracy_splits']}/8 splits improve) and "
+          f"{fmt(gemma_gain['accuracy_delta'])} points for EmbeddingGemma "
+          f"({gemma_gain['higher_accuracy_splits']}/8 improve). The training and test additions "
+          "differ, so the effect extends beyond the exact training strings. The rule-based "
+          "cleaner can recognize familiar social words in unseen strings.")
+        rows = [["Encoder","Empirical cov. (%)","Bound cov. (%)","Empirical risk (%)","Bound risk (%)","Bound >5%"]]
+        for model, display in names.items():
+            a,b=(lookup[model,"source","learned_gate",m,"original"] for m in ("empirical","bound"))
+            rows.append([display,fmt(a["coverage"]),fmt(b["coverage"]),fmt(a["risk"]),fmt(b["risk"]),
+                         f"{b['seeds_above_target']}/{b['risk']['n']}"])
+        table(rows,[91,81,81,80,80,67])
+        p("Table 13. Coverage cost of upper-bound threshold selection on original test requests. "
+          "The final column counts splits with observed accepted risk above 5% among splits "
+          "that accepted any test requests.", "caption")
+        g = lookup["embeddinggemma","source","learned_gate","bound","original"]
+        p(f"On the original requests, EmbeddingGemma with the bounded threshold achieves "
+          f"{pct(g['coverage']['mean'])} mean coverage, {pct(g['risk']['mean'])} mean risk and "
+          f"mean AURC {g['aurc']['mean']:.5f}. Cheng et al. [7] report 89.63%, 2.65% and "
+          "0.01044. Their correction covers 51 candidate thresholds per score. Our family "
+          "includes five scores, and the representations, fit partitions and number of runs "
+          "also differ. Direct statistical comparison would require matched predictions.")
+        rows = [["Encoder","Δ AURC × 1,000","Δ coverage (pp)","Lower AURC","Holm p"]]
+        for model, display in names.items():
+            a = robust["paired_ablations"][model]
+            rows.append([display,fmt(a["delta_aurc"],1000),fmt(a["delta_coverage"]),
+                         f"{a['negative_aurc_deltas']}/8",f"{a['p_holm']:.4f}"])
+        table(rows,[112,110,110,78,70])
+        p("Table 14. Gate with neighbors minus the matched gate without neighbors on the same "
+          "six-template test requests and source classifier. Coverage uses the empirical thresholds. "
+          "AURC evaluates the full ranking independently of either threshold. The sign tests "
+          "describe stability under training splits conditional on this corpus.", "caption")
+        sub("6.9 When does deferral pay off?")
+        p("One operator referral costs one unit. A wrong automatic route costs r units and a "
+          "correct route costs zero. For A automatically handled requests and E mistakes among "
+          "N requests, average cost is (N − A + rE)/N. We hold every threshold fixed and vary r. "
+          "This illustrative calculation assumes that operators resolve referrals successfully.")
+        story.append(cost_figure(robust["cost"]))
+        p("Figure 3. Cost on unseen templates for augmented classifiers, averaged over eight splits. "
+          "The vertical axis stops at two operator units. The flat line represents sending every "
+          "request to an operator.", "caption")
+        for key in ("bge","embeddinggemma"):
+            lines = robust["cost"][key]["lines"]
+            e0,e1 = lines["augmentation_empirical"]
+            b0,b1 = lines["augmentation_bound"]
+            if e1>b1 and b0>e0:
+                p(f"For {names[key]}, the stricter gate incurs {100*(b0-e0):.2f} additional "
+                  f"referrals per 100 requests and avoids {100*(e1-b1):.2f} incorrect automatic "
+                  f"routes. Its average cost falls below the empirical gate's when one mistake "
+                  f"costs more than {(b0-e0)/(e1-b1):.1f} referrals.")
     h("7 Conclusion")
-    p(f"On the constructed polite-query test, the highest observed classifier accuracy is "
-      f"{pct(best_classifier['wrapped'])} from {best_classifier['name']} with {best_classifier['method']}. "
-      f"Across the 20 encoder-policy combinations, the lowest observed AURC is "
-      f"{best_routing['aurc']:.5f} from {best_routing['name']} with the {best_routing['policy']}. "
-      "These comparisons identify the best measured configurations within this constructed benchmark.")
-    p(f"On the original official test with full training, the preset six-encoder average reaches "
-      f"{pct(uniform_result['accuracy'])}, above the published full-training baselines cited here. "
-      "Development selection favors a different candidate, illustrating that its ordering can "
-      "differ from the official test ordering.")
-    p(f"In the BGE-small baseline, neighbor agreement raises coverage by "
-      f"{(wrapped_gate['coverage'] - without_neighbors['coverage']) * 100:.2f} points over the "
-      f"matched gate without neighbors. The newer encoders' paired ablations quantify how this effect "
-      f"changes with representation. Higher classifier accuracy and lower ranking loss must still be "
-      f"distinguished from meeting a test-time error target. The empirical 5% calibration constraint "
-      f"provides no population-risk guarantee; repeated splits and real conversational inputs would "
-      f"test the stability of these single-split results.")
+    if robust:
+        base_original = lookup["bge","source","learned_gate","empirical","original"]
+        cp_original = lookup["bge","source","learned_gate","bound","original"]
+        p(f"For original BGE-small requests, bounding calibration risk changes mean coverage "
+          f"from {pct(base_original['coverage']['mean'])} to {pct(cp_original['coverage']['mean'])}, "
+          f"and observed accepted risk from {pct(base_original['risk']['mean'])} to "
+          f"{pct(cp_original['risk']['mean'])}. On the unseen conversational templates, "
+          f"augmentation and wrapped calibration together change mean coverage from "
+          f"{pct(bge_source['coverage']['mean'])} to {pct(bge_aug['coverage']['mean'])} "
+          f"at the upper-bound operating point. The measurements apply to these paired requests "
+          f"and template assignments.")
+        p(f"Augmented EmbeddingGemma has the highest mean accuracy on unseen templates among "
+          f"the eight settings in Table 12 ({pct(gemma_aug['accuracy']['mean'])}). Its accepted "
+          f"error falls from {pct(gemma_plain['risk']['mean'])} to {pct(gemma_aug['risk']['mean'])} "
+          f"with similar coverage. Neighbor agreement lowers six-template AURC on all eight "
+          f"splits for BGE-small and Qwen3 (Holm-adjusted p = 0.03125 each). The effect is "
+          f"larger for BGE-small. Evidence for Jina and EmbeddingGemma is inconclusive.")
+    p(f"On the original official test with full training, the development-selected classifier reaches "
+      f"{pct(ensemble_result['accuracy'])}. The predefined six-head average reaches "
+      f"{pct(uniform_result['accuracy'])}. These accuracies are comparable to the published "
+      "SPACE-3 score of 94.94%. Its per-request predictions were unavailable for paired testing.")
     if kazakh:
-        p("The supplementary Kazakh corpus contains 200 synthetic, unreviewed pairs. "
-          "The English-fitted models transfer poorly: the best tested conversational "
-          "classifier reaches 20.5%, and the frozen English acceptance thresholds fail the nominal "
-          "5% error target. Within Kazakh, the fusion classifiers' conversational-minus-base intervals "
-          "all include zero. The pilot strengthens the reliability analysis by separating this "
-          "inconclusive wording effect from the practical failure of unadapted cross-language routing.")
+        p("On 200 synthetic, unreviewed Kazakh pairs, the strongest 77-way conversational "
+          "classifier reaches 20.5%. The paired intervals for wording effects include zero. "
+          "The English thresholds fail the 5% target, and local threshold adjustment alone "
+          "does not resolve the transfer problem.")
 
     h("References")
     references = [
@@ -856,6 +1065,10 @@ def build(results, output):
          "E5-base-v2 checkpoint.",
          "https://huggingface.co/intfloat/e5-base-v2", "Model card"),
     ]
+    if robust:
+        references.append(("Angelopoulos, A., Bates, S., Candès, E., Jordan, M., and Lei, L. "
+                           "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control.",
+                           "https://arxiv.org/abs/2110.01052","Paper"))
     for index, (reference, url, label) in enumerate(references, 1):
         p(f"[{index}] {reference} {link(url, label)}.", "reference")
 

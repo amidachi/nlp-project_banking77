@@ -2,4 +2,5 @@
 /.venv/
 /cache/
 /tmp/
+/outputs/kazakh*/
 __pycache__/
