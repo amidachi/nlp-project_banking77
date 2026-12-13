@@ -291,7 +291,10 @@ def build(results, output):
       f"(area under the risk–coverage curve {best_routing['aurc']:.5f}). Its threshold accepts "
       f"{pct(best_routing['coverage'])} of requests, but {pct(best_routing['risk'])} of those "
       f"decisions are wrong, exceeding the 5% target. "
-      f"Code and results are available at {link(REPO, REPO)}.")
+      f"On the original classification test, development selection chose EmbeddingGemma "
+      f"({pct(ensemble_result['accuracy'])}). A separate equal-weight ensemble of six encoders "
+      f"scored {pct(uniform_result['accuracy'])} versus 94.94% for SPACE-3. Paired predictions "
+      f"for SPACE-3 were unavailable. Code and results are available at {link(REPO, REPO)}.")
     if robust:
         gemma_aug = lookup["embeddinggemma","augmentation","learned_gate","bound","held_out"]
         gemma_plain = lookup["embeddinggemma","source","learned_gate","bound","held_out"]
@@ -301,7 +304,7 @@ def build(results, output):
           f"bound, it accepts {pct(gemma_aug['coverage']['mean'])} of requests at "
           f"{pct(gemma_aug['risk']['mean'])} mean accepted error.")
     if kazakh:
-        p("On 200 synthetic, unreviewed Kazakh pairs across ten intents, the strongest "
+        p("On 200 synthetic Kazakh pairs across ten intents, the strongest "
           "77-way classifier identifies the correct intent in 41 conversational requests.")
     h("1 Introduction")
     p("Support systems use intent predictions to route questions to a handler. A card that has already "
@@ -315,7 +318,7 @@ def build(results, output):
       "removing social phrases, recalibrating a threshold on conversational requests and augmenting "
       "training. Using disjoint template sets lets us measure transfer to new phrasings.")
     if kazakh:
-        p("We also construct a small, unreviewed Kazakh synthetic corpus. "
+        p("We also construct a small synthetic Kazakh corpus. "
           "Each base query is paired with a version containing conversational additions. This extends "
           "the reliability question to Kazakh while keeping the English-trained 77-label task fixed. "
           "The pilot is a supplementary stress test, rather than a full translated BANKING77 benchmark.")
@@ -452,7 +455,7 @@ def build(results, output):
           "politeness and thanks templates construct variants as prefix + base text + suffix. "
           "For intent index <i>i</i> and within-intent index <i>j</i>, both zero-based, template "
           "index is (<i>j</i> + 3<i>i</i>) modulo 10. Each template occurs twice per intent.")
-        p("The Kazakh pilot is synthetic and unreviewed. No documented per-item human annotation "
+        p("The Kazakh pilot is synthetic. No documented per-item human annotation "
           "or independent second annotation is available, and inter-annotator agreement was not "
           "measured. Automatic checks verify "
           "unique IDs and normalized base texts, class/template counts, exact pair construction, "
@@ -605,7 +608,10 @@ def build(results, output):
     comparison_rows.extend([
         ["Casanueva et al. [1]", "USE+ConveRT / BERT-large", "93.36% / 93.66%"],
         ["Qi et al. [2]", "RoBERTa-base", "94.10%"],
-        ["Song et al. [3]", "SAM continuation, mean of 3 seeds", "94.04%"],
+        ["Song et al. [3]", "DeepOpen SAM, mean / best of 3 seeds", "94.04% / 94.12%"],
+        ["[3], Table 3", "ConvFiT (RoBERTa-base, cosine 1-NN)", "94.16%"],
+        ["[3], Table 3", "Llama 2 7B, fine-tuned", "94.35%"],
+        ["[3], Table 3", "SPACE 2.0", "94.77%"],
         ["He et al. [4]", "SPACE-3", "94.94%"],
     ])
     table(comparison_rows, [124, 215, 141])
@@ -795,7 +801,11 @@ def build(results, output):
       f"{(uniform_result['accuracy'] - 0.9494) * 100:+.2f} points relative to SPACE-3. "
       f"Its development accuracy is {pct(ensemble['development_accuracy']['dense-average'])}, "
       f"compared with {pct(ensemble['development_accuracy'][ensemble['selected_model']])} for the "
-      f"selected individual head. Against the original full-training fusion, its paired test change "
+      f"selected individual head. The average alone is correct on "
+      f"{ensemble['paired_uniform_vs_selected']['first_only']} test cases and the selected head alone on "
+      f"{ensemble['paired_uniform_vs_selected']['second_only']} "
+      f"(exact McNemar <i>p</i> = {ensemble['paired_uniform_vs_selected']['p_value']:.3g}). "
+      f"Against the original full-training fusion, its paired test change "
       f"is {ensemble['paired_uniform_vs_original']['delta'] * 100:+.2f} points "
       f"(McNemar <i>p</i> = {ensemble['paired_uniform_vs_original']['p_value']:.3g}). "
       "The full-data linear heads use the same training rows and deterministic solver regardless "
@@ -1008,7 +1018,7 @@ def build(results, output):
       f"{pct(uniform_result['accuracy'])}. These accuracies are comparable to the published "
       "SPACE-3 score of 94.94%. Its per-request predictions were unavailable for paired testing.")
     if kazakh:
-        p("On 200 synthetic, unreviewed Kazakh pairs, the strongest 77-way conversational "
+        p("On 200 synthetic Kazakh pairs without documented item-level ratings, the strongest 77-way conversational "
           "classifier reaches 20.5%. The paired intervals for wording effects include zero. "
           "The English thresholds fail the 5% target, and local threshold adjustment alone "
           "does not resolve the transfer problem.")

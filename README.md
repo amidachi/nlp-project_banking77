@@ -97,11 +97,11 @@ The development-selected classifier, a single EmbeddingGemma head, reaches **94.
 
 These extensions were added after the initial test evaluation. Fusion weights and ensemble components are selected on grouped development data. The report documents the independent routing and full-training classification protocols.
 
-## Kazakh synthetic pilot (unreviewed)
+## Kazakh synthetic pilot
 
 A supplementary [Kazakh pilot](data/kazakh_pilot/) contains **200 synthetic query pairs** across ten selected BANKING77 intents, with 20 base queries per intent. Each conversational variant preserves its full base query and adds one of ten saved greeting and politeness patterns. The 400 texts represent 200 dependent pairs.
 
-The pilot awaits item-level language and intent review. The [generation manifest](data/kazakh_pilot/generation.json) records the available provenance, templates and hashes. The [evaluation manifest](data/kazakh_pilot/review.json) identifies the exact version evaluated.
+No item-level human ratings are recorded for the evaluated pairs. The [generation manifest](data/kazakh_pilot/generation.json) records the available provenance, templates and hashes. The [evaluation manifest](data/kazakh_pilot/review.json) identifies the exact version evaluated.
 
 Restricting the 1-NN retrieval index to the ten represented intents increases EmbeddingGemma accuracy on conversational queries from 41/200 (20.5%) to 96/200 (48%). The smaller index assumes prior knowledge of the available intents. [Label-space and representation diagnostics](results/diagnostics.json)
 
