@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/amidachi/nlp-project_banking77"
 DATA_URL = "https://github.com/PolyAI-LDN/task-specific-datasets/tree/9d081458ff52e53cf7e848f414e6e9344e4e6696/banking_data"
 TITLE = "When Should a Banking Chatbot Defer to a Human?"
-AUTHORS = ("Karatorgayeva Dina", "Alisheva Anel", "Lain Adema")
+AUTHORS = ("Karatorgayeva Dina", "Alisheva Anel", "Lain Adema", "Yeraly Tulegen")
 INK = colors.HexColor("#18212A")
 MUTED = colors.HexColor("#505B65")
 RULE = colors.HexColor("#CDD5DB")
@@ -322,9 +322,9 @@ def build(results, output):
           "Each base query is paired with a version containing conversational additions. This extends "
           "the reliability question to Kazakh while keeping the English-trained 77-label task fixed. "
           "The pilot is a supplementary stress test, rather than a full translated BANKING77 benchmark.")
-    p(f"<b>Project roles.</b> {AUTHORS[0]} — study design and dataset preparation. "
-      f"{AUTHORS[1]} — model implementation and reproducibility. "
-      f"{AUTHORS[2]} — statistical evaluation and reporting.")
+    p(f"<b>Project team.</b> {AUTHORS[0]}, {AUTHORS[1]}, {AUTHORS[2]} and {AUTHORS[3]}. "
+      f"{AUTHORS[0]} worked on study design and dataset preparation, {AUTHORS[1]} on model "
+      f"implementation and reproducibility, and {AUTHORS[2]} on statistical evaluation and reporting.")
     h("2 Related Work")
     sub("2.1 Intent classification")
     p("Casanueva et al. [1] introduced BANKING77. Their frozen USE+ConveRT representations reach 85.19% "

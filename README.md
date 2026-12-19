@@ -1,6 +1,6 @@
 # When should a banking chatbot defer to a human?
 
-NLP Course Final Project · Autumn 2026 · Karatorgayeva Dina, Alisheva Anel, Lain Adema
+NLP Course Final Project · Autumn 2026 · Karatorgayeva Dina, Alisheva Anel, Lain Adema, Yeraly Tulegen
 
 We study how greetings, polite requests and closing phrases affect a banking chatbot's reliability. A classifier predicts one of 77 customer intents. A confidence score determines whether to route the request automatically or send it to a human operator. We measure the fraction handled automatically (coverage) and the fraction of those decisions that are wrong (selective risk).
 
